@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>¿Sabías que? Medicina</title>
+<meta name="claude:search" content="App de estudio de medicina en español con más de 280 datos cortos tipo ¿Sabías que?: valores normales, urgencias, fármacos, anatomía, embarazo, niños, microbios y signos clínicos. Se estudia en rondas de tres datos con preguntas y repaso espaciado, como flashcards o Anki en versión breve. Permite repasar fallos, buscar en la lista y agregar datos propios. Una tarjeta blanca grande a la vez sobre fondo lila.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gabarito:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#c9b6ff,#1a1130);--card:light-dark(#fff,#2a1d4a);--ink:light-dark(#1d1038,#f4efff);--soft:light-dark(#54457a,#c0b2e4);--line:light-dark(#ded3fb,#46356f);--key:light-dark(#1d1038,#c9b6ff);--onkey:light-dark(#fff,#1a1130);--hot:#ff5a36;--ok:light-dark(#c8f2d8,#17523a);--no:light-dark(#ffd9cf,#6b2718)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+#app{max-width:820px;min-height:100%;margin:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+h1,h2,.big{font-family:Gabarito,Figtree,sans-serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:24px}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;cursor:pointer;border-radius:14px;background:none}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+nav{display:flex;gap:4px}
+nav button{padding:0 16px;font-weight:600}
+nav button[aria-pressed=true]{background:var(--key);color:var(--onkey)}
+#pick{display:flex;align-items:center;gap:12px;font-weight:600}
+select{flex:1;font:inherit;font-weight:600;color:var(--ink);min-height:48px;border:0;border-radius:14px;padding:0 16px;background:var(--card)}
+#bar{display:flex;gap:6px;height:10px}
+#bar i{flex:1;border-radius:9px;background:var(--card);opacity:.55}
+#bar i.on{background:var(--hot);opacity:1}
+main{flex:1;display:flex;flex-direction:column}
+.card{flex:1;display:flex;flex-direction:column;gap:20px;background:var(--card);border-radius:28px;padding:clamp(22px,5vw,48px);max-height:680px}
+.lead{color:var(--soft);font-weight:600}
+.card h2{font-size:clamp(25px,4.6vw,38px)}
+.big{font-size:clamp(42px,10vw,84px);color:var(--ink);}
+.big.long{font-size:clamp(32px,7vw,58px)}.big.xl{font-size:clamp(24px,5vw,44px)}
+.big,.row b,.recap b,.row span,.card h2,.opts span{overflow-wrap:anywhere;hyphens:auto}
+.hook{font-size:18px;max-width:58ch}
+.range{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:5px;font-size:15px;font-weight:600;line-height:1.25}
+.range b{height:30px;background:var(--line);display:grid;place-items:center}
+.range b:first-child{border-radius:20px 0 0 20px}.range b:nth-child(3){border-radius:0 20px 20px 0}
+.range b:nth-child(2){background:var(--hot);color:#1d1038}
+.range span{grid-row:2;grid-column:1/3}.range span:last-child{grid-column:2/4;text-align:right}
+.go{margin-top:auto;width:100%;min-height:60px;background:var(--key);color:var(--onkey);font-weight:700;font-size:19px}
+.opts{display:grid;gap:10px}
+.opts button{min-height:60px;padding:10px 18px;text-align:left;font-size:19px;font-weight:600;border:2px solid var(--line)}
+.opts button:hover:enabled{border-color:var(--key)}
+.opts button:disabled{cursor:default;color:var(--ink)}
+.opts .yes{background:var(--ok);border-color:transparent}.opts .bad{background:var(--no);border-color:transparent}
+.opts button{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}.opts em{flex:none;font-style:normal;font-size:15px}
+.recap{list-style:none;margin:0;padding:0}
+.recap li,.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:2px solid var(--line)}
+.recap b,.row b{text-align:right;font-weight:700}
+.two{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}.alt{background:var(--line);color:var(--ink)}
+.box details{border-bottom:2px solid var(--line)}.box details:last-child{border:0}.box summary{list-style:none;cursor:pointer;border:0}.box summary::-webkit-details-marker{display:none}.box details p{padding:0 0 14px;max-width:62ch}
+.tip{margin-top:10px;font-size:15px}
+form label{font-weight:600;display:grid;gap:6px}form input{min-height:52px;width:100%;border:2px solid var(--line);border-radius:14px;padding:0 16px;background:var(--bg);font-weight:400}form.card{flex:none;gap:16px}
+::placeholder{color:var(--soft);opacity:1}
+.mine{align-items:center}.acts{flex:none;display:flex;gap:4px}.acts button,.undo{padding:0 10px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#q{width:100%;min-height:52px;border:0;border-radius:16px;padding:0 18px;background:var(--card)}
+#list h2{font-size:24px;margin:24px 0 8px}
+.box{background:var(--card);border-radius:20px;padding:4px 20px}
+.box .row:last-child{border:0}
+.row small{display:block;font-size:14px;color:var(--soft)}
+footer{font-size:14px;color:light-dark(#3c2b66,#c0b2e4)}
+footer summary{cursor:pointer;min-height:32px}
+@media(max-width:480px){.row b,.recap b{flex:none;max-width:52%}.col{flex-direction:column;gap:2px!important}.col b{max-width:100%!important;text-align:left!important}}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .18s ease-out}@keyframes in{from{transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><h1>¿Sabías que?</h1><nav aria-label="Vista"><button id="go-study">Estudiar</button><button id="go-list">Lista</button><button id="go-add">Agregar</button></nav></header>
+<label id="pick" for="topic">Tema<select id="topic"></select></label>
+<div id="bar" aria-hidden="true"></div>
+<main id="main"></main>
+<footer><p id="stat"></p><details><summary>De dónde salen los valores</summary><p>Los rangos de laboratorio siguen la tabla de referencia para adultos del ABIM (enero de 2026), salvo la HbA1c y los de gasometría, que usan los cortes habituales. Las metas de sepsis siguen la guía Surviving Sepsis 2026; las categorías de presión, la guía AHA/ACC 2025; la ventana de trombólisis, la guía AHA/ASA 2026; la lesión renal, los criterios KDIGO. El resto es conocimiento clásico de libro y no se cotejó dato por dato. Si tu profesor o tu hospital usa otro valor, manda ese. Es material de estudio, no una guía para tratar pacientes.</p></details></footer>
+</div>
+<script>
+{
+// t tema · n respuesta grande · l etiqueta · f "¿Sabías que…?" · h gancho para recordarlo · q pregunta · w opciones falsas · r [bajo, alto]
+const T={lab:'Laboratorio',san:'Sangre',urg:'Signos y urgencias',cor:'Corazón y pulmón',neu:'Cerebro',far:'Fármacos',ren:'Riñón y hormonas',mic:'Microbios',ana:'Anatomía',dig:'Digestivo',emb:'Embarazo y parto',nin:'Niños',bio:'Bioquímica y vitaminas',sig:'Signos con nombre'};
+const F=[
+{id:'glu',t:'lab',n:'70 a 99 mg/dL',l:'Glucosa en ayunas',f:'la glucosa normal en ayunas es de',h:'De 100 a 125 es prediabetes. Desde 126, confirmado, es diabetes.',q:'¿Cuál es la glucosa normal en ayunas?',w:['50 a 69 mg/dL','100 a 125 mg/dL'],r:['Hipoglucemia','Hiperglucemia']},
+{id:'a1c',t:'lab',n:'Menos de 5.7 %',l:'Hemoglobina glucosilada',f:'la hemoglobina glucosilada (HbA1c) normal es de',h:'Es el promedio de unos 3 meses. Desde 6.5 % ya es rango de diabetes.',q:'¿Cuánto es una HbA1c normal?',w:['Menos de 6.5 %','Menos de 7.5 %']},
+{id:'na',t:'lab',n:'136 a 145 mEq/L',l:'Sodio',f:'el sodio normal en sangre es de',h:'El sodio vive fuera de la célula: por eso su número es grande.',q:'¿Cuál es el sodio sérico normal?',w:['120 a 130 mEq/L','150 a 160 mEq/L'],r:['Hiponatremia','Hipernatremia']},
+{id:'k',t:'lab',n:'3.5 a 5.0 mEq/L',l:'Potasio',f:'el potasio normal en sangre es de',h:'El potasio vive dentro de la célula: por eso en sangre hay poquito. Fuera de rango, piensa en arritmias.',q:'¿Cuál es el potasio sérico normal?',w:['1.5 a 3.0 mEq/L','5.5 a 7.0 mEq/L'],r:['Hipopotasemia','Hiperpotasemia']},
+{id:'cl',t:'lab',n:'98 a 106 mEq/L',l:'Cloro',f:'el cloro normal en sangre es de',h:'Truco: ronda los 100, siempre por debajo del sodio.',q:'¿Cuál es el cloro sérico normal?',w:['80 a 90 mEq/L','136 a 145 mEq/L'],r:['Hipocloremia','Hipercloremia']},
+{id:'ca',t:'lab',n:'8.6 a 10.2 mg/dL',l:'Calcio total',f:'el calcio total normal es de',h:'Casi la mitad viaja unido a albúmina. Si la albúmina está baja, corrige el calcio.',q:'¿Cuál es el calcio total normal?',w:['4.5 a 6.0 mg/dL','12 a 14 mg/dL'],r:['Hipocalcemia','Hipercalcemia']},
+{id:'mg',t:'lab',n:'1.6 a 2.6 mg/dL',l:'Magnesio',f:'el magnesio normal es de',h:'Si el potasio no sube aunque lo repongas, revisa el magnesio.',q:'¿Cuál es el magnesio sérico normal?',w:['0.5 a 1.0 mg/dL','3.5 a 5.0 mg/dL'],r:['Hipomagnesemia','Hipermagnesemia']},
+{id:'alb',t:'lab',n:'3.5 a 5.5 g/dL',l:'Albúmina',f:'la albúmina normal es de',h:'La fabrica el hígado y sostiene la presión oncótica. Si baja mucho, aparece edema.',q:'¿Cuál es la albúmina sérica normal?',w:['1.5 a 2.5 g/dL','7.0 a 9.0 g/dL']},
+{id:'bil',t:'lab',n:'0.3 a 1.0 mg/dL',l:'Bilirrubina total',f:'la bilirrubina total normal es de',h:'La ictericia suele verse cuando pasa de 2 a 3 mg/dL. Empieza buscándola en los ojos.',q:'¿Cuál es la bilirrubina total normal?',w:['2.0 a 3.0 mg/dL','4.0 a 5.0 mg/dL']},
+{id:'alt',t:'lab',n:'10 a 40 U/L',l:'ALT y AST',f:'las transaminasas (ALT y AST) normales son de',h:'ALT es más específica de hígado. La L te lo recuerda: “liver”.',q:'¿Cuál es el rango normal de ALT y AST?',w:['100 a 200 U/L','300 a 400 U/L']},
+{id:'uri',t:'lab',n:'3.0 a 7.0 mg/dL',l:'Ácido úrico',f:'el ácido úrico normal es de',h:'Cerca de 7 empieza a cristalizar. Ahí nace la gota.',q:'¿Cuál es el ácido úrico normal?',w:['0.5 a 1.5 mg/dL','9.0 a 12 mg/dL']},
+
+{id:'hbm',t:'san',n:'12 a 16 g/dL',l:'Hemoglobina, mujer',f:'la hemoglobina normal en la mujer adulta es de',h:'Por debajo de 12 en una mujer no embarazada, piensa en anemia.',q:'¿Cuál es la hemoglobina normal en la mujer adulta?',w:['8 a 10 g/dL','18 a 21 g/dL'],r:['Anemia','Policitemia']},
+{id:'hbh',t:'san',n:'14 a 18 g/dL',l:'Hemoglobina, hombre',f:'la hemoglobina normal en el hombre adulto es de',h:'Va 2 puntos arriba que en la mujer, por la testosterona. Ojo: la OMS habla de anemia en hombres por debajo de 13.',q:'¿Cuál es la hemoglobina normal en el hombre adulto?',w:['9 a 12 g/dL','20 a 24 g/dL'],r:['Baja','Alta']},
+{id:'hto',t:'san',n:'3 veces la hemoglobina',l:'Hematocrito',f:'el hematocrito es, más o menos,',h:'Hemoglobina de 14, hematocrito cercano a 42 %. Sirve para detectar resultados raros.',q:'¿Cómo estimas rápido el hematocrito?',w:['2 veces la hemoglobina','5 veces la hemoglobina']},
+{id:'vcm',t:'san',n:'80 a 98 fL',l:'Volumen corpuscular medio',f:'el volumen corpuscular medio (VCM) normal es de',h:'Bajo: piensa en falta de hierro. Alto: piensa en B12 o folato.',q:'¿Cuál es el VCM normal?',w:['50 a 70 fL','110 a 130 fL'],r:['Microcítica','Macrocítica']},
+{id:'plt',t:'san',n:'150,000 a 450,000/µL',l:'Plaquetas',f:'las plaquetas normales son de',h:'El sangrado espontáneo preocupa sobre todo por debajo de 10,000 a 20,000.',q:'¿Cuántas plaquetas son normales?',w:['15,000 a 45,000/µL','600,000 a 900,000/µL'],r:['Trombocitopenia','Trombocitosis']},
+{id:'leu',t:'san',n:'4,000 a 11,000/µL',l:'Leucocitos',f:'los leucocitos normales son de',h:'Los neutrófilos son la mayoría: entre 50 y 70 %.',q:'¿Cuántos leucocitos son normales?',w:['1,000 a 3,000/µL','15,000 a 25,000/µL'],r:['Leucopenia','Leucocitosis']},
+{id:'eri',t:'san',n:'120 días',l:'Vida del eritrocito',f:'un eritrocito vive unos',h:'Por eso la HbA1c refleja unos 3 meses de glucosa.',q:'¿Cuánto vive un eritrocito?',w:['10 días','365 días']},
+{id:'ttp',t:'san',n:'25 a 35 segundos',l:'TTPa',f:'el tiempo de tromboplastina parcial activada (TTPa) normal es de',h:'Mide la vía intrínseca y vigila la heparina. El TP mide la extrínseca y vigila la warfarina.',q:'¿Cuál es el TTPa normal?',w:['5 a 10 segundos','60 a 80 segundos']},
+{id:'fer',t:'san',n:'Ferritina baja',l:'Falta de hierro',f:'el dato de laboratorio más específico de falta de hierro es la',h:'La ferritina es el almacén. Ojo: sube con la inflamación y puede esconder el déficit.',q:'¿Qué resultado es más específico de falta de hierro?',w:['VCM alto','Leucocitos bajos']},
+{id:'uni',t:'san',n:'O negativo',l:'Donador universal',f:'el donador universal de eritrocitos es',h:'No tiene antígenos A, B ni Rh que ataque el receptor. El receptor universal es AB positivo.',q:'¿Cuál es el donador universal de eritrocitos?',w:['AB positivo','A negativo']},
+
+{id:'fc',t:'urg',n:'60 a 100 lpm',l:'Frecuencia cardiaca',f:'la frecuencia cardiaca normal en reposo de un adulto es de',h:'Un atleta puede tener menos de 60 y estar perfecto.',q:'¿Cuál es la frecuencia cardiaca normal en un adulto?',w:['30 a 50 lpm','110 a 140 lpm'],r:['Bradicardia','Taquicardia']},
+{id:'fr',t:'urg',n:'12 a 20 rpm',l:'Frecuencia respiratoria',f:'la frecuencia respiratoria normal de un adulto es de',h:'Suele ser el primer signo que cambia cuando alguien se pone grave.',q:'¿Cuál es la frecuencia respiratoria normal en un adulto?',w:['4 a 8 rpm','26 a 34 rpm'],r:['Bradipnea','Taquipnea']},
+{id:'pam',t:'urg',n:'(PAS + 2 × PAD) ÷ 3',l:'Presión arterial media',f:'la presión arterial media se calcula así:',h:'La diastólica cuenta doble porque el corazón pasa más tiempo en diástole.',q:'¿Cómo calculas la presión arterial media?',w:['(PAS + PAD) ÷ 2','(2 × PAS + PAD) ÷ 3']},
+{id:'p65',t:'urg',n:'65 mmHg',l:'Meta de PAM en choque séptico',f:'en el choque séptico la meta inicial de presión arterial media es de',h:'Desde los 65 años, la guía de 2026 sugiere una meta de 60 a 65.',q:'¿Cuál es la meta inicial de PAM en choque séptico?',w:['45 mmHg','95 mmHg']},
+{id:'gcs',t:'urg',n:'8 o menos',l:'Glasgow grave',f:'en trauma de cráneo se considera grave un Glasgow de',h:'“Glasgow de 8, intuba” es la regla clásica. El mínimo es 3, nunca 0.',q:'¿Qué Glasgow indica trauma craneal grave?',w:['12 o menos','14 o menos']},
+{id:'rcp',t:'urg',n:'100 a 120 por minuto',l:'Compresiones en RCP',f:'en RCP las compresiones van a un ritmo de',h:'Es el ritmo de “Stayin’ Alive”. En adultos, 5 a 6 cm de profundidad.',q:'¿A qué ritmo se dan las compresiones en RCP?',w:['60 a 80 por minuto','140 a 160 por minuto']},
+{id:'r30',t:'urg',n:'30 : 2',l:'Compresiones y ventilaciones',f:'en un adulto sin vía aérea avanzada, la relación de compresiones y ventilaciones es',h:'En niños con dos rescatistas profesionales cambia a 15:2.',q:'¿Cuál es la relación compresión-ventilación en adultos?',w:['15 : 2','5 : 1']},
+{id:'fie',t:'urg',n:'38 °C',l:'Fiebre',f:'en general se habla de fiebre desde',h:'En un bebé menor de 3 meses, 38 °C ya es motivo de valoración urgente.',q:'¿Desde qué temperatura se suele hablar de fiebre?',w:['36.8 °C','39.5 °C']},
+{id:'diu',t:'urg',n:'0.5 mL/kg/h',l:'Diuresis mínima, adulto',f:'un adulto debe orinar por lo menos',h:'En alguien de 70 kg son 35 mL por hora. Menos que eso es oliguria.',q:'¿Cuál es la diuresis mínima esperada en un adulto?',w:['0.05 mL/kg/h','5 mL/kg/h']},
+{id:'lac',t:'urg',n:'Más de 2 mmol/L',l:'Lactato elevado',f:'en sepsis, una señal de alarma es un lactato de',h:'Lactato alto sugiere tejidos con mala perfusión, aunque la presión se vea bien.',q:'¿Desde qué lactato te preocupas en sepsis?',w:['Más de 0.2 mmol/L','Más de 12 mmol/L']},
+
+{id:'ph',t:'cor',n:'7.35 a 7.45',l:'pH arterial',f:'el pH normal de la sangre arterial es de',h:'Todo el margen normal cabe en una décima.',q:'¿Cuál es el pH arterial normal?',w:['7.10 a 7.20','7.55 a 7.65'],r:['Acidosis','Alcalosis']},
+{id:'co2',t:'cor',n:'35 a 45 mmHg',l:'PaCO₂',f:'la PaCO₂ normal es de',h:'Usa los mismos dígitos que el pH: 7.35 a 7.45 y 35 a 45.',q:'¿Cuál es la PaCO₂ normal?',w:['15 a 25 mmHg','55 a 65 mmHg'],r:['Hipocapnia','Hipercapnia']},
+{id:'pr',t:'cor',n:'120 a 200 ms',l:'Intervalo PR',f:'el intervalo PR normal en el electro dura de',h:'Son 3 a 5 cuadritos. Más de 5 cuadritos: bloqueo AV de primer grado.',q:'¿Cuánto dura un PR normal?',w:['40 a 80 ms','300 a 400 ms'],r:['PR corto','Bloqueo AV 1.º']},
+{id:'qrs',t:'cor',n:'Menos de 120 ms',l:'QRS',f:'un QRS normal dura',h:'Son menos de 3 cuadritos. Ancho: piensa en bloqueo de rama o ritmo ventricular.',q:'¿Cuánto dura un QRS normal?',w:['Entre 200 y 240 ms','Más de 300 ms']},
+{id:'inf',t:'cor',n:'II, III y aVF',l:'Cara inferior en el electro',f:'la cara inferior del corazón se ve en las derivaciones',h:'La F de aVF es de “foot”, pie: mira desde abajo. Suele ser la coronaria derecha.',q:'¿Qué derivaciones ven la cara inferior?',w:['V1 a V4','I y aVL']},
+{id:'fe',t:'cor',n:'40 % o menos',l:'FE reducida',f:'la insuficiencia cardiaca con fracción de expulsión reducida se define con una FE de',h:'Lo normal ronda de 55 a 70 %. El corazón nunca se vacía por completo.',q:'¿Qué FE define la insuficiencia cardiaca con FE reducida?',w:['60 % o menos','75 % o menos']},
+{id:'gc',t:'cor',n:'Unos 5 L/min',l:'Gasto cardiaco',f:'en reposo el corazón de un adulto bombea',h:'Es casi toda tu sangre cada minuto. Gasto = frecuencia × volumen latido.',q:'¿Cuál es el gasto cardiaco aproximado en reposo?',w:['Unos 0.5 L/min','Unos 15 L/min']},
+{id:'ape',t:'cor',n:'5.º espacio intercostal',l:'Choque de la punta',f:'el choque de la punta se palpa, en la línea medioclavicular izquierda, en el',h:'Si está desplazado hacia afuera y abajo, sospecha cardiomegalia.',q:'¿En qué espacio se palpa el choque de la punta?',w:['2.º espacio intercostal','9.º espacio intercostal']},
+
+{id:'bro',t:'neu',n:'Broca',l:'Área de producir lenguaje',f:'el área cerebral que produce el lenguaje es la de',h:'Broca: boca. Entiende, pero le cuesta hablar. En Wernicke habla fluido, pero no comprende.',q:'¿Qué área lesionada deja a alguien que comprende pero casi no puede hablar?',w:['Wernicke','Corteza visual']},
+{id:'ltr',t:'neu',n:'4.5 horas',l:'Ventana de trombólisis IV',f:'en el infarto cerebral la ventana estándar para trombólisis intravenosa es de',h:'Cuenta desde la última vez que se vio bien al paciente, no desde que lo encontraron.',q:'¿Cuál es la ventana estándar de trombólisis IV en infarto cerebral?',w:['12 horas','48 horas']},
+{id:'med',t:'neu',n:'L1 a L2',l:'Fin de la médula espinal',f:'en el adulto la médula espinal termina a nivel de',h:'Por eso la punción lumbar se hace más abajo: L3-L4 o L4-L5.',q:'¿Dónde termina la médula espinal en el adulto?',w:['T6 a T7','S2 a S3']},
+{id:'iii',t:'neu',n:'III par',l:'Nervio oculomotor',f:'una pupila dilatada, con el párpado caído y el ojo “abajo y afuera”, apunta al',h:'Si lo comprime un aneurisma o una herniación, la pupila se dilata. Es una urgencia.',q:'Pupila dilatada, ptosis y ojo abajo y afuera: ¿qué nervio?',w:['VI par','VII par']},
+{id:'lcg',t:'neu',n:'2/3 de la sérica',l:'Glucosa en LCR',f:'la glucosa del líquido cefalorraquídeo es, más o menos,',h:'En meningitis bacteriana baja: las bacterias y los neutrófilos la consumen.',q:'¿Cuánto es la glucosa normal del LCR?',w:['El doble de la sérica','1/10 de la sérica']},
+{id:'lcl',t:'neu',n:'0 a 5 por µL',l:'Leucocitos en LCR',f:'los leucocitos normales en el líquido cefalorraquídeo del adulto son',h:'El LCR normal es casi agua limpia. Muchos neutrófilos: piensa en bacterias.',q:'¿Cuántos leucocitos son normales en el LCR del adulto?',w:['50 a 100 por µL','500 a 1,000 por µL']},
+{id:'ppc',t:'neu',n:'PAM − PIC',l:'Presión de perfusión cerebral',f:'la presión de perfusión cerebral se calcula con',h:'Si sube la presión dentro del cráneo o baja la arterial, llega menos sangre al cerebro.',q:'¿Cómo se calcula la presión de perfusión cerebral?',w:['PAM + PIC','PAM × PIC']},
+{id:'par',t:'neu',n:'Dopamina',l:'Parkinson',f:'en el Parkinson se pierden neuronas de la sustancia negra que producen',h:'Menos dopamina: temblor en reposo, rigidez y bradicinesia.',q:'¿Qué neurotransmisor falta en el Parkinson?',w:['Histamina','Glutamato']},
+
+{id:'apa',t:'far',n:'N-acetilcisteína',l:'Antídoto del paracetamol',f:'el antídoto del paracetamol es la',h:'Repone glutatión, que neutraliza al metabolito tóxico (NAPQI). Funciona mejor en las primeras 8 horas.',q:'¿Cuál es el antídoto del paracetamol?',w:['Naloxona','Flumazenil']},
+{id:'nal',t:'far',n:'Naloxona',l:'Antídoto de opioides',f:'el antídoto de los opioides es la',h:'Tríada de intoxicación: pupilas puntiformes, coma y respiración deprimida.',q:'¿Cuál es el antídoto de los opioides?',w:['Atropina','Protamina']},
+{id:'flu',t:'far',n:'Flumazenil',l:'Antídoto de benzodiacepinas',f:'el antagonista de las benzodiacepinas es el',h:'Se usa con mucho cuidado: puede provocar convulsiones en consumidores crónicos.',q:'¿Qué fármaco antagoniza a las benzodiacepinas?',w:['Fomepizol','Vitamina K']},
+{id:'hep',t:'far',n:'Protamina',l:'Antídoto de la heparina',f:'la heparina se revierte con',h:'La Protamina es Positiva y la heparina es negativa: se pegan y se anulan.',q:'¿Con qué se revierte la heparina?',w:['Vitamina K','N-acetilcisteína']},
+{id:'war',t:'far',n:'Vitamina K',l:'Antídoto de la warfarina',f:'el efecto de la warfarina se revierte con',h:'La warfarina frena los factores II, VII, IX y X. Si hay sangrado grave, se añaden factores de coagulación.',q:'¿Qué vitamina revierte la warfarina?',w:['Vitamina C','Vitamina B12']},
+{id:'org',t:'far',n:'Atropina',l:'Intoxicación por organofosforados',f:'en la intoxicación por organofosforados se da primero',h:'El paciente está “mojado”: saliva, lágrimas, broncorrea. La atropina lo seca. Se acompaña de pralidoxima.',q:'¿Qué se da primero en intoxicación por organofosforados?',w:['Flumazenil','Naloxona']},
+{id:'ana',t:'far',n:'Adrenalina intramuscular',l:'Anafilaxia',f:'el primer tratamiento de la anafilaxia es la',h:'Se pone en la cara lateral del muslo. Antihistamínicos y esteroides van después, nunca en su lugar.',q:'¿Cuál es el primer tratamiento de la anafilaxia?',w:['Antihistamínico oral','Esteroide intravenoso']},
+{id:'par4',t:'far',n:'4 g al día',l:'Dosis máxima de paracetamol',f:'la dosis máxima habitual de paracetamol en un adulto sano es de',h:'Con daño hepático, alcoholismo o desnutrición el límite es menor.',q:'¿Cuál es la dosis máxima habitual de paracetamol en un adulto sano?',w:['10 g al día','15 g al día']},
+{id:'iec',t:'far',n:'Tos seca',l:'Efecto típico de los IECA',f:'un efecto adverso típico del enalapril y otros IECA es la',h:'Es por acumulación de bradicinina. Si molesta, se cambia a un ARA II como losartán.',q:'¿Qué efecto adverso típico dan los IECA?',w:['Hipopotasemia','Estreñimiento']},
+
+{id:'cr',t:'ren',n:'0.70 a 1.30 mg/dL',l:'Creatinina, hombre',f:'la creatinina normal en el hombre es de',h:'En la mujer es de 0.50 a 1.10. Depende del músculo: en un adulto mayor delgado, una cifra “normal” puede engañar.',q:'¿Cuál es la creatinina normal en el hombre?',w:['2.50 a 3.50 mg/dL','5.00 a 7.00 mg/dL']},
+{id:'bun',t:'ren',n:'8 a 20 mg/dL',l:'BUN',f:'el nitrógeno ureico (BUN) normal es de',h:'Si el BUN es más de 20 veces la creatinina, piensa en causa prerrenal, como deshidratación.',q:'¿Cuál es el BUN normal?',w:['1 a 3 mg/dL','50 a 80 mg/dL']},
+{id:'erc',t:'ren',n:'3 meses',l:'Enfermedad renal crónica',f:'una TFG menor de 60 se llama enfermedad renal crónica si dura más de',h:'Regla fácil: menos de 60, más de 3 meses. También cuenta el daño renal, como la albuminuria.',q:'TFG menor de 60: ¿cuánto debe durar para llamarla crónica?',w:['1 semana','2 años']},
+{id:'nef',t:'ren',n:'Más de 3.5 g en 24 h',l:'Proteinuria nefrótica',f:'la proteinuria de rango nefrótico es de',h:'Se acompaña de albúmina baja, edema y lípidos altos.',q:'¿Qué proteinuria define el rango nefrótico?',w:['Más de 0.15 g en 24 h','Más de 0.5 g en 24 h']},
+{id:'osm',t:'ren',n:'275 a 295 mOsm/kg',l:'Osmolalidad sérica',f:'la osmolalidad normal de la sangre es de',h:'Se estima rápido con 2 × sodio + glucosa/18 + BUN/2.8.',q:'¿Cuál es la osmolalidad sérica normal?',w:['180 a 200 mOsm/kg','350 a 380 mOsm/kg']},
+{id:'tsh',t:'ren',n:'0.5 a 4.0 mU/L',l:'TSH',f:'la TSH normal es de',h:'Va al revés que la tiroides: TSH alta sugiere hipotiroidismo primario; TSH baja, hipertiroidismo.',q:'¿Cuál es la TSH normal?',w:['10 a 20 mU/L','30 a 50 mU/L']},
+{id:'hpo',t:'ren',n:'Menos de 70 mg/dL',l:'Hipoglucemia',f:'en una persona con diabetes, hipoglucemia es una glucosa de',h:'Si está consciente: 15 g de azúcar rápida y volver a medir en 15 minutos.',q:'¿Qué glucosa se considera hipoglucemia en alguien con diabetes?',w:['Menos de 110 mg/dL','Menos de 95 mg/dL']},
+{id:'cort',t:'ren',n:'Zona fasciculada',l:'Origen del cortisol',f:'el cortisol se produce en una capa de la corteza suprarrenal, la',h:'De afuera hacia adentro: glomerular, fasciculada, reticular. Sal, azúcar y sexo.',q:'¿Qué zona suprarrenal produce el cortisol?',w:['Zona glomerular','Médula suprarrenal']},
+
+{id:'eco',t:'mic',n:'Escherichia coli',l:'Infección urinaria',f:'la causa más frecuente de infección urinaria es',h:'Viene del propio intestino. Es un bacilo gramnegativo.',q:'¿Qué bacteria causa la mayoría de las infecciones urinarias?',w:['Streptococcus pyogenes','Clostridium tetani']},
+{id:'neu',t:'mic',n:'Neumococo',l:'Neumonía bacteriana típica',f:'la causa bacteriana clásica de neumonía adquirida en la comunidad es el',h:'Streptococcus pneumoniae: diplococo grampositivo, con forma de lanza.',q:'¿Cuál es la causa bacteriana clásica de neumonía en la comunidad?',w:['Gonococo','Helicobacter pylori']},
+{id:'mgc',t:'mic',n:'Diplococo gramnegativo',l:'Meningococo',f:'Neisseria meningitidis se ve al microscopio como',h:'Fiebre, rigidez de nuca y petequias: no esperes al cultivo para dar antibiótico.',q:'¿Cómo se ve el meningococo al Gram?',w:['Bacilo grampositivo','Cocos grampositivos en racimo']},
+{id:'sau',t:'mic',n:'Coagulasa positiva',l:'Staphylococcus aureus',f:'Staphylococcus aureus se distingue de casi todos los demás estafilococos porque es',h:'Se ve como racimos de uvas grampositivos. Catalasa lo separa de los estreptococos.',q:'¿Qué prueba distingue a S. aureus de S. epidermidis?',w:['Catalasa positiva','Tinción de Gram']},
+{id:'hpy',t:'mic',n:'Ureasa',l:'Helicobacter pylori',f:'Helicobacter pylori sobrevive al ácido del estómago gracias a su',h:'Convierte urea en amoniaco y neutraliza el ácido. En eso se basa la prueba del aliento.',q:'¿Qué enzima protege a H. pylori del ácido?',w:['Coagulasa','Lactasa']},
+{id:'bot',t:'mic',n:'Miel',l:'Botulismo infantil',f:'a un bebé menor de 1 año no se le debe dar',h:'Puede llevar esporas de Clostridium botulinum. El bebé se pone flácido y estreñido.',q:'¿Qué alimento se evita antes del año por riesgo de botulismo?',w:['Plátano','Arroz']},
+{id:'tb',t:'mic',n:'Ziehl-Neelsen',l:'Tinción de tuberculosis',f:'Mycobacterium tuberculosis se busca con la tinción de',h:'Su pared de ácidos micólicos no toma bien el Gram: es ácido-alcohol resistente.',q:'¿Con qué tinción se busca la tuberculosis?',w:['Tinta china','Giemsa']},
+{id:'pyo',t:'mic',n:'Streptococcus pyogenes',l:'Fiebre reumática',f:'la fiebre reumática aparece semanas después de una faringitis por',h:'Tratar la faringitis con penicilina previene el daño a las válvulas del corazón.',q:'¿Qué bacteria precede a la fiebre reumática?',w:['Staphylococcus aureus','Haemophilus influenzae']}
+];
+
+// Segunda tanda: [id, tema, respuesta, etiqueta, "¿Sabías que…", gancho, pregunta, falsa 1, falsa 2, [bajo, alto]]
+const MORE=[
+['hco','lab','23 a 28 mEq/L','Bicarbonato','el bicarbonato normal en sangre es de','Es la parte metabólica del equilibrio ácido-base. Si baja, piensa en acidosis metabólica.','¿Cuál es el bicarbonato sérico normal?','8 a 12 mEq/L','38 a 44 mEq/L'],
+['gap','lab','7 a 13 mEq/L','Brecha aniónica','la brecha aniónica (anion gap) normal es de','Se calcula: sodio − (cloro + bicarbonato). Alta: piensa en cetoacidosis, lactato, uremia o tóxicos.','¿Cuál es la brecha aniónica normal?','20 a 26 mEq/L','30 a 36 mEq/L'],
+['fos','lab','3.0 a 4.5 mg/dL','Fósforo','el fósforo normal es de','Suele moverse al revés que el calcio. En la enfermedad renal avanzada sube.','¿Cuál es el fósforo sérico normal?','0.5 a 1.5 mg/dL','8.6 a 10.2 mg/dL',['Hipofosfatemia','Hiperfosfatemia']],
+['cai','lab','1.16 a 1.31 mmol/L','Calcio iónico','el calcio iónico normal es de','Es el calcio que de verdad actúa, y no depende de la albúmina.','¿Cuál es el calcio iónico normal?','0.40 a 0.60 mmol/L','2.80 a 3.20 mmol/L'],
+['lip','lab','10 a 140 U/L','Lipasa','la lipasa normal es de','En pancreatitis aguda sube 3 veces o más sobre el límite. Es más específica que la amilasa.','¿Cuál es la lipasa sérica normal?','300 a 500 U/L','800 a 1,000 U/L'],
+['tg','lab','Menos de 150 mg/dL','Triglicéridos','en ayunas los triglicéridos normales son','Con 1,000 o más, el riesgo de pancreatitis es serio.','¿Cuántos triglicéridos en ayunas son normales?','Menos de 300 mg/dL','Menos de 500 mg/dL'],
+['ldl','lab','Menos de 100 mg/dL','Colesterol LDL','el colesterol LDL óptimo es','LDL: el que lleva colesterol a las arterias. Tras un infarto la meta es todavía más baja.','¿Cuál es el LDL óptimo en un adulto?','Menos de 160 mg/dL','Menos de 190 mg/dL'],
+['hdl','lab','Menos de 40 mg/dL','HDL bajo, hombre','en el hombre se considera bajo un colesterol HDL de','En la mujer el corte es 50. HDL: el que recoge colesterol y lo regresa al hígado.','¿Qué HDL se considera bajo en el hombre?','Menos de 60 mg/dL','Menos de 80 mg/dL'],
+['ct','lab','Menos de 200 mg/dL','Colesterol total','el colesterol total deseable es','De 200 a 239 es limítrofe. Desde 240 es alto.','¿Cuál es el colesterol total deseable?','Menos de 260 mg/dL','Menos de 300 mg/dL'],
+['pcr','lab','Hasta 0.8 mg/dL','Proteína C reactiva','la proteína C reactiva normal es de','La produce el hígado ante inflamación. Ojo con las unidades: 0.8 mg/dL son 8 mg/L.','¿Cuál es la proteína C reactiva normal?','Hasta 5 mg/dL','Hasta 15 mg/dL'],
+['fal','lab','30 a 120 U/L','Fosfatasa alcalina','la fosfatasa alcalina normal es de','Si sube junto con la GGT, el origen es biliar. Si la GGT es normal, mira al hueso.','¿Cuál es la fosfatasa alcalina normal en el adulto?','1 a 10 U/L','300 a 450 U/L'],
+['bdi','lab','0.1 a 0.3 mg/dL','Bilirrubina directa','la bilirrubina directa normal es de','Directa es la conjugada. Si sube, piensa en obstrucción biliar o daño del hígado.','¿Cuál es la bilirrubina directa normal?','1.0 a 1.5 mg/dL','2.0 a 3.0 mg/dL'],
+['b12','lab','200 a 800 pg/mL','Vitamina B12','la vitamina B12 normal en sangre es de','Si falta: anemia macrocítica y hormigueo en los pies.','¿Cuál es la vitamina B12 sérica normal?','10 a 50 pg/mL','2,000 a 3,000 pg/mL'],
+['vid','lab','30 a 60 ng/mL','25-hidroxivitamina D','la 25-hidroxivitamina D normal es de','Es la que se pide para medir reservas, no la 1,25.','¿Cuál es la 25-hidroxivitamina D normal?','1 a 5 ng/mL','200 a 300 ng/mL'],
+['bnp','lab','Menos de 100 pg/mL','BNP','un BNP que hace poco probable la insuficiencia cardiaca es de','Lo libera el ventrículo cuando se estira. En obesidad puede salir falsamente bajo.','¿Qué BNP hace poco probable la insuficiencia cardiaca?','Menos de 600 pg/mL','Menos de 900 pg/mL'],
+['amo','lab','40 a 70 µg/dL','Amonio','el amonio normal en plasma es de','El hígado lo convierte en urea. Si falla, sube y puede haber encefalopatía.','¿Cuál es el amonio plasmático normal?','150 a 200 µg/dL','300 a 400 µg/dL'],
+['dus','lab','1.002 a 1.030','Densidad urinaria','la densidad normal de la orina va de','Alta: orina concentrada, como en deshidratación. Fija en 1.010: el riñón ya no concentra.','¿Cuál es la densidad urinaria normal?','0.850 a 0.950','1.060 a 1.090'],
+
+['tp','san','11 a 13 segundos','Tiempo de protrombina','el tiempo de protrombina (TP) normal es de','Mide la vía extrínseca, la del factor VII. De ahí sale el INR.','¿Cuál es el tiempo de protrombina normal?','25 a 35 segundos','45 a 60 segundos'],
+['inr','san','2 a 3','INR con warfarina','en la fibrilación auricular tratada con warfarina la meta de INR es','Sin anticoagulante el INR ronda 1. Con válvula mecánica mitral la meta suele ser mayor.','¿Cuál es la meta de INR en fibrilación auricular con warfarina?','0.5 a 1','5 a 6'],
+['fib','san','200 a 400 mg/dL','Fibrinógeno','el fibrinógeno normal es de','Sube con la inflamación. En la coagulación intravascular diseminada se consume y baja.','¿Cuál es el fibrinógeno normal?','20 a 40 mg/dL','900 a 1,200 mg/dL'],
+['dd','san','Menos de 0.5 µg/mL','Dímero D','el dímero D normal es','Sirve para descartar trombosis cuando la sospecha es baja. Alto, por sí solo, no la confirma.','¿Cuál es el dímero D normal?','Menos de 5 µg/mL','Menos de 10 µg/mL'],
+['ret','san','0.5 a 1.5 %','Reticulocitos','los reticulocitos normales son de','Son eritrocitos recién nacidos. Altos en una anemia: la médula responde a sangrado o hemólisis.','¿Qué porcentaje de reticulocitos es normal?','5 a 10 %','15 a 20 %'],
+['chc','san','33 a 36 g/dL','CHCM','la concentración media de hemoglobina (CHCM) normal es de','Baja: célula pálida, hipocrómica. Alta: piensa en esferocitosis.','¿Cuál es la CHCM normal?','15 a 20 g/dL','45 a 50 g/dL',['Hipocromía','Esferocitosis']],
+['sat','san','20 a 50 %','Saturación de transferrina','la saturación de transferrina normal es de','Baja: falta hierro. Muy alta: piensa en hemocromatosis.','¿Cuál es la saturación de transferrina normal?','1 a 5 %','80 a 95 %'],
+['anc','san','Menos de 500/µL','Neutropenia grave','la neutropenia se considera grave con neutrófilos','Si además hay fiebre es una urgencia: antibiótico en la primera hora.','¿Cuántos neutrófilos marcan una neutropenia grave?','Menos de 4,000/µL','Menos de 2,500/µL'],
+['plv','san','7 a 10 días','Vida de las plaquetas','una plaqueta vive unos','La aspirina las bloquea de por vida: por eso su efecto dura cerca de una semana.','¿Cuánto vive una plaqueta?','1 a 2 horas','90 a 120 días'],
+['hea','san','Factor VIII','Hemofilia A','en la hemofilia A falta el','A de ocho. En la hemofilia B falta el factor IX. Ambas van ligadas al cromosoma X.','¿Qué factor falta en la hemofilia A?','Factor IX','Factor VII'],
+['ree','san','Reed-Sternberg','Linfoma de Hodgkin','el linfoma de Hodgkin se reconoce por las células de','Tienen dos núcleos y parecen ojos de búho.','¿Qué células caracterizan al linfoma de Hodgkin?','Células de Langhans','Células de Kupffer'],
+['fil','san','t(9;22)','Cromosoma Filadelfia','la leucemia mieloide crónica se asocia con la translocación','Forma el gen BCR-ABL, el blanco del imatinib.','¿Qué translocación se asocia con la leucemia mieloide crónica?','t(14;18)','t(8;14)'],
+['aue','san','Bastones de Auer','Leucemia mieloide aguda','un hallazgo típico de la leucemia mieloide aguda son los','Son agujas rojizas dentro del blasto. No aparecen en la leucemia linfoblástica.','¿Qué hallazgo apunta a leucemia mieloide aguda?','Cuerpos de Heinz','Cuerpos de Howell-Jolly'],
+['hse','san','Neutrófilos hipersegmentados','Anemia megaloblástica','en la falta de B12 o folato el frotis muestra','Son neutrófilos con 6 lóbulos o más. Van junto con macrocitos.','¿Qué se ve en el frotis cuando falta B12 o folato?','Esquistocitos','Drepanocitos'],
+['esq','san','Esquistocitos','Microangiopatía trombótica','los eritrocitos rotos en forma de casco se llaman','Aparecen en púrpura trombocitopénica trombótica, síndrome hemolítico urémico y CID.','¿Cómo se llaman los eritrocitos fragmentados en forma de casco?','Dianocitos','Esferocitos'],
+
+['ta','urg','Menos de 120/80 mmHg','Presión arterial normal','la presión arterial normal de un adulto es','De 120 a 129 con diastólica menor de 80 ya se llama elevada.','¿Cuál es la presión arterial normal en un adulto?','Menos de 140/90 mmHg','Menos de 150/95 mmHg'],
+['ht2','urg','140/90 mmHg o más','Hipertensión etapa 2','según la guía AHA/ACC 2025, la hipertensión etapa 2 es de','La etapa 1 va de 130 a 139 o de 80 a 89. Otras guías diagnostican hipertensión desde 140/90.','¿Desde qué cifra es hipertensión etapa 2 (AHA/ACC)?','120/80 mmHg o más','180/120 mmHg o más'],
+['spo','urg','95 % o más','Saturación de oxígeno','la saturación de oxígeno normal es de','En EPOC con riesgo de retener CO₂ la meta suele ser de 88 a 92 %.','¿Cuál es la saturación de oxígeno normal?','85 % o más','75 % o más'],
+['adr','urg','1 mg cada 3 a 5 min','Adrenalina en paro','en el paro cardiaco del adulto la adrenalina se da así:','Primero por vía intravenosa; si no se puede, intraósea. Si el ritmo no es desfibrilable, cuanto antes.','¿Cómo se da la adrenalina en el paro del adulto?','0.1 mg cada 30 min','5 mg en dosis única'],
+['des','urg','FV y TV sin pulso','Ritmos desfibrilables','los dos ritmos de paro que sí se desfibrilan son','Asistolia y actividad eléctrica sin pulso no se descargan: compresiones y adrenalina.','¿Qué ritmos de paro se desfibrilan?','Asistolia y AESP','Asistolia y FV'],
+['nor','urg','Noradrenalina','Vasopresor en choque séptico','el vasopresor de primera línea en el choque séptico es la','Puede empezarse por vía periférica mientras se consigue un acceso central.','¿Cuál es el vasopresor de primera línea en choque séptico?','Dopamina','Dobutamina'],
+['f30','urg','30 mL/kg','Líquidos en sepsis','en choque séptico se sugiere dar, en las primeras 3 horas, al menos','De cristaloides, reevaluando seguido. Guía de sepsis 2026.','¿Cuánto cristaloide inicial se sugiere en choque séptico?','3 mL/kg','100 mL/kg'],
+['ab1','urg','1 hora','Antibiótico en choque séptico','en el choque séptico el antibiótico va idealmente dentro de la primera','Toma los cultivos antes, pero sin retrasar el antibiótico.','¿En cuánto tiempo va el antibiótico en choque séptico?','12 horas','24 horas'],
+['pkl','urg','4 mL × kg × % quemado','Fórmula de Parkland','en quemaduras los líquidos de las primeras 24 horas se calculan con','La mitad va en las primeras 8 horas, contadas desde la quemadura. Es un punto de partida: ajusta con la diuresis.','¿Cuál es la fórmula de Parkland?','1 mL × kg × % quemado','10 mL × kg × % quemado'],
+['r9','urg','9 %','Regla de los nueves','en un adulto, un brazo completo quemado cuenta como','Cabeza 9, cada brazo 9, cada pierna 18, tórax y abdomen 18, espalda 18, genitales 1.','¿Qué porcentaje cuenta un brazo completo en la regla de los nueves?','18 %','1 %'],
+['bck','urg','Taponamiento cardiaco','Tríada de Beck','hipotensión, venas del cuello distendidas y ruidos cardiacos apagados apuntan a','Es la tríada de Beck. El corazón está exprimido por líquido en el pericardio.','Hipotensión, ingurgitación yugular y ruidos apagados: ¿qué piensas?','Choque anafiláctico','Hemorragia digestiva'],
+['cus','urg','Hipertensión intracraneal','Tríada de Cushing','hipertensión, bradicardia y respiración irregular avisan de','Es la tríada de Cushing: señal tardía de que el cerebro se hernia.','Hipertensión, bradicardia y respiración irregular: ¿qué indican?','Choque hipovolémico','Crisis asmática'],
+['ntx','urg','Neumotórax a tensión','Tráquea desviada y choque','un pulmón sin ruidos, timpánico, con tráquea desviada y choque es un','Es diagnóstico clínico: se descomprime sin esperar la radiografía.','Hemitórax timpánico sin ruidos, tráquea desviada y choque: ¿qué es?','Derrame pleural pequeño','Neumonía lobar'],
+['hpt','urg','35 °C','Hipotermia','se habla de hipotermia cuando la temperatura central baja de','Por debajo de 28 °C es grave y puede haber fibrilación ventricular.','¿Por debajo de qué temperatura central hay hipotermia?','36.8 °C','30 °C'],
+['imc','urg','18.5 a 24.9','Índice de masa corporal','el índice de masa corporal normal es de','Peso entre estatura al cuadrado. Desde 25 es sobrepeso, desde 30 obesidad.','¿Cuál es el IMC normal en un adulto?','14 a 17','27 a 31',['Bajo peso','Sobrepeso']],
+
+['po2','cor','75 a 100 mmHg','PaO₂','la PaO₂ normal respirando aire ambiente es de','Por debajo de 60 se habla de insuficiencia respiratoria. Baja un poco con la edad.','¿Cuál es la PaO₂ normal?','40 a 55 mmHg','150 a 200 mmHg'],
+['tpk','cor','Ondas T picudas','Potasio alto en el electro','el primer cambio típico del potasio alto en el electro son las','Después el QRS se ensancha. Con cambios en el electro, calcio intravenoso primero.','¿Cuál es el primer cambio típico de la hiperpotasemia en el electro?','Ondas U','QT largo'],
+['ond','cor','Ondas U','Potasio bajo en el electro','el potasio bajo puede hacer aparecer en el electro las','La T se aplana y aparece una U después. Regla: potasio alto, T alta; potasio bajo, T baja.','¿Qué onda aparece con el potasio bajo?','Ondas delta','Ondas T picudas'],
+['fa','cor','Fibrilación auricular','Ritmo irregular sin ondas P','un ritmo irregular, sin patrón y sin ondas P es una','Es la arritmia sostenida más común. El gran riesgo es el infarto cerebral.','Ritmo totalmente irregular y sin ondas P: ¿qué es?','Taquicardia sinusal','Bloqueo AV de primer grado'],
+['ant','cor','V1 a V4','Cara anterior en el electro','la cara anterior del corazón se ve en','Es territorio de la descendente anterior, la arteria que más temen todos.','¿Qué derivaciones ven la cara anterior?','II, III y aVF','I y aVL'],
+['s3','cor','Tercer ruido (S3)','Sobrecarga de volumen','en la insuficiencia cardiaca con sobrecarga de volumen se oye un','S3: ventrículo lleno y blando. S4: ventrículo rígido. En jóvenes el S3 puede ser normal.','¿Qué ruido sugiere sobrecarga de volumen en un adulto mayor?','Cuarto ruido (S4)','Chasquido de apertura'],
+['eao','cor','Hacia las carótidas','Soplo de estenosis aórtica','el soplo de la estenosis aórtica se irradia','Es sistólico, en crescendo-decrescendo. Tríada clásica: angina, síncope y disnea.','¿Hacia dónde se irradia el soplo de estenosis aórtica?','Hacia la axila','Hacia el abdomen'],
+['imi','cor','Hacia la axila','Soplo de insuficiencia mitral','el soplo de la insuficiencia mitral se irradia','Es holosistólico y se oye mejor en la punta.','¿Hacia dónde se irradia el soplo de insuficiencia mitral?','Hacia las carótidas','Hacia la espalda baja'],
+['epo','cor','FEV1/FVC menor de 0.70','Diagnóstico de EPOC','la EPOC se confirma con una espirometría, después del broncodilatador, con','En el asma la obstrucción suele revertir. En la EPOC persiste.','¿Qué espirometría confirma la EPOC?','FEV1/FVC mayor de 0.90','FVC mayor de 120 %'],
+['vco','cor','500 mL','Volumen corriente','en cada respiración tranquila un adulto mueve cerca de','De esos, unos 150 mL se quedan en el espacio muerto y no intercambian gas.','¿Cuál es el volumen corriente aproximado de un adulto?','50 mL','3,000 mL'],
+['sin','cor','Nodo sinusal','Marcapasos natural','el marcapasos natural del corazón es el','Dispara de 60 a 100 veces por minuto. Si falla, el nodo AV toma el mando a 40 o 60.','¿Cuál es el marcapasos natural del corazón?','Nodo auriculoventricular','Haz de His'],
+['dia','cor','En diástole','Llenado de las coronarias','las coronarias del ventrículo izquierdo se llenan sobre todo','Por eso la taquicardia, que acorta la diástole, puede causar isquemia.','¿Cuándo se llenan sobre todo las coronarias izquierdas?','En sístole','Solo al inspirar'],
+['vir','cor','Estasis, lesión, hipercoagulabilidad','Tríada de Virchow','los tres factores que forman trombos son','Es la tríada de Virchow. Piensa en un viaje largo, una cirugía o un cáncer.','¿Qué compone la tríada de Virchow?','Fiebre, dolor, ictericia','Hipotensión, bradicardia, apnea'],
+['tep','cor','Taquicardia sinusal','Electro en tromboembolia pulmonar','el hallazgo más común del electro en la tromboembolia pulmonar es la','El famoso S1Q3T3 existe, pero aparece en pocos pacientes.','¿Cuál es el hallazgo más común del electro en la tromboembolia pulmonar?','S1Q3T3','Elevación del ST inferior'],
+['lig','cor','Exudado','Criterios de Light','un líquido pleural con proteínas mayores de 0.5 respecto al suero es un','Exudado: inflamación, infección o cáncer. Trasudado: corazón, hígado o riñón.','Relación de proteínas pleura/suero mayor de 0.5: ¿qué es?','Trasudado','Líquido normal'],
+
+['hep2','neu','Arteria meníngea media','Hematoma epidural','el hematoma epidural suele venir de la ruptura de la','Imagen en forma de lente. Clásico: se golpea, está lúcido y luego se deteriora.','¿Qué vaso suele romperse en el hematoma epidural?','Venas puente','Arteria basilar'],
+['hsd','neu','Venas puente','Hematoma subdural','el hematoma subdural suele venir de la ruptura de las','Imagen en forma de semiluna. Típico en adultos mayores y con anticoagulantes.','¿Qué vasos se rompen en el hematoma subdural?','Arteria meníngea media','Arteria oftálmica'],
+['hsa','neu','Hemorragia subaracnoidea','La peor cefalea de su vida','“el peor dolor de cabeza de mi vida”, de golpe, obliga a descartar una','La causa espontánea más común es un aneurisma roto. Primero, tomografía sin contraste.','Cefalea súbita, la peor de su vida: ¿qué descartas primero?','Migraña','Cefalea tensional'],
+['acm','neu','Arteria cerebral media','Arteria del infarto cerebral','la arteria que más se afecta en el infarto cerebral es la','Debilidad de cara y brazo más que de pierna. Si es el lado izquierdo, también lenguaje.','¿Qué arteria se afecta más en el infarto cerebral?','Arteria cerebral posterior','Arteria oftálmica'],
+['est','neu','5 minutos','Estado epiléptico','una convulsión se trata como estado epiléptico desde los','Ya no se espera a los 30 minutos. Primera línea: benzodiacepina.','¿Desde cuánto tiempo se trata como estado epiléptico?','30 minutos','60 minutos'],
+['gab','neu','GABA','Freno del cerebro','el principal neurotransmisor inhibidor del cerebro es el','El glutamato acelera y el GABA frena. Las benzodiacepinas potencian ese freno.','¿Cuál es el principal neurotransmisor inhibidor del cerebro?','Glutamato','Acetilcolina'],
+['mia','neu','Receptor de acetilcolina','Miastenia gravis','en la miastenia gravis los anticuerpos atacan sobre todo al','La debilidad empeora con el uso: párpados caídos por la tarde. Revisa el timo.','¿Qué atacan los anticuerpos en la miastenia gravis?','La mielina central','El receptor de dopamina'],
+['em','neu','Mielina','Esclerosis múltiple','en la esclerosis múltiple el sistema inmune ataca la','Del sistema nervioso central. Lesiones separadas en tiempo y espacio.','¿Qué estructura se ataca en la esclerosis múltiple?','El músculo','La placa neuromuscular'],
+['gbs','neu','Guillain-Barré','Parálisis ascendente','una debilidad que sube desde los pies, con reflejos abolidos, sugiere','Suele seguir a una infección, como Campylobacter. Vigila la respiración.','Debilidad ascendente y arreflexia: ¿qué piensas?','Miastenia gravis','Parkinson'],
+['vii','neu','VII par','Parálisis de Bell','la parálisis de media cara, incluida la frente, es del','Si la frente se salva, la lesión es central: piensa en infarto cerebral.','Parálisis de media cara incluida la frente: ¿qué nervio?','V par','XII par'],
+['vpa','neu','V par','Nervio trigémino','la sensibilidad de la cara la lleva el','También mueve los músculos de la masticación. La expresión es del VII.','¿Qué nervio lleva la sensibilidad de la cara?','VII par','IX par'],
+['t10','neu','T10','Dermatoma del ombligo','el ombligo corresponde al dermatoma','El pezón es T4. Útil para ubicar una lesión medular.','¿Qué dermatoma corresponde al ombligo?','T4','L4'],
+['s1r','neu','S1','Reflejo aquíleo','el reflejo aquíleo explora la raíz','El rotuliano explora L4 (L3-L4). Sube contando: 1-2 tobillo, 3-4 rodilla.','¿Qué raíz explora el reflejo aquíleo?','L2','C7'],
+['wek','neu','Tiamina (B1)','Encefalopatía de Wernicke','la encefalopatía de Wernicke es por falta de','Confusión, alteración de la mirada y ataxia. En riesgo de carencia, no dejes la tiamina para después de la glucosa.','¿Qué vitamina falta en la encefalopatía de Wernicke?','Vitamina C','Vitamina K'],
+
+['bbg','far','Glucagón','Intoxicación por betabloqueadores','un antídoto clásico de la intoxicación por betabloqueadores es el','Sube el AMPc del corazón sin usar el receptor beta.','¿Qué antídoto se usa en la intoxicación por betabloqueadores?','Naloxona','Protamina'],
+['dig','far','Anticuerpos Fab','Intoxicación por digoxina','la intoxicación grave por digoxina se trata con','Pistas: náusea, visión amarilla y arritmias. El potasio bajo la empeora.','¿Con qué se trata la intoxicación grave por digoxina?','Flumazenil','Vitamina K'],
+['met','far','Fomepizol','Intoxicación por metanol','el metanol y el etilenglicol se tratan con','Bloquea la alcohol deshidrogenasa. El metanol daña la vista; el etilenglicol, el riñón.','¿Qué antídoto se usa en intoxicación por metanol?','Atropina','N-acetilcisteína'],
+['fe2','far','Deferoxamina','Intoxicación por hierro','la intoxicación aguda por hierro se trata con','Nombre con pista: “ferox”, de ferro. Puede pintar la orina de color rosado.','¿Con qué se trata la intoxicación por hierro?','Fomepizol','Protamina'],
+['cn','far','Hidroxocobalamina','Intoxicación por cianuro','la intoxicación por cianuro se trata con','Se une al cianuro y forma vitamina B12. Sospéchala en incendios en espacios cerrados.','¿Con qué se trata la intoxicación por cianuro?','Vitamina K','Glucagón'],
+['mgs','far','Gluconato de calcio','Intoxicación por magnesio','si te pasas con el sulfato de magnesio, el antídoto es el','Primer aviso: se pierde el reflejo rotuliano. Después se deprime la respiración.','¿Cuál es el antídoto del sulfato de magnesio?','Bicarbonato','Atropina'],
+['mtf','far','Menor de 30','Metformina y riñón','la metformina está contraindicada con una TFG','Por el riesgo de acidosis láctica. No causa hipoglucemia por sí sola.','¿Con qué TFG se contraindica la metformina?','Menor de 90','Menor de 75'],
+['sta','far','Dolor muscular','Estatinas','el efecto adverso más mencionado de las estatinas es el','Si es intenso, pide CK por si hay rabdomiólisis.','¿Qué efecto adverso típico dan las estatinas?','Tos seca','Sordera'],
+['ami','far','Tiroides, pulmón e hígado','Toxicidad de la amiodarona','con la amiodarona hay que vigilar','Lleva mucho yodo. Se piden TSH, función hepática y radiografía de tórax.','¿Qué órganos vigilas con amiodarona?','Bazo y páncreas','Próstata y vejiga'],
+['gen','far','Oído y riñón','Toxicidad de aminoglucósidos','la gentamicina y la amikacina pueden dañar','Por eso se ajustan a la función renal y se vigilan niveles.','¿Qué dañan los aminoglucósidos?','Hueso y tendón','Hígado y tiroides'],
+['quin','far','Tendones','Quinolonas','el ciprofloxacino y otras quinolonas pueden romper','El más afectado es el de Aquiles. Más riesgo en mayores y con esteroides.','¿Qué pueden dañar las quinolonas?','Dientes','Oído externo'],
+['tet','far','Dientes','Tetraciclinas en niños','las tetraciclinas se evitan en niños pequeños y embarazo porque manchan los','Se unen al calcio de dientes y huesos en formación.','¿Por qué se evitan las tetraciclinas en niños pequeños?','Dañan el bazo','Causan sordera'],
+['inh','far','Vitamina B6','Isoniazida','la isoniazida se acompaña de','Previene la neuropatía. La B6 es la piridoxina.','¿Qué vitamina se da junto con isoniazida?','Vitamina A','Vitamina D'],
+['rif','far','Naranja','Rifampicina','la rifampicina pinta la orina y las lágrimas de color','Avísale al paciente: es inofensivo. Ojo, también baja el efecto de los anticonceptivos.','¿De qué color pinta la orina la rifampicina?','Azul','Verde'],
+['rey','far','Síndrome de Reye','Aspirina en niños','la aspirina se evita en niños con gripe o varicela por el','Daño agudo de hígado y cerebro. Para la fiebre: paracetamol.','¿Qué se teme al dar aspirina a un niño con varicela?','Síndrome de Down','Enfermedad de Crohn'],
+['fur','far','Asa de Henle','Furosemida','la furosemida actúa en el','Es potente y hace perder potasio. Las tiazidas actúan en el túbulo distal.','¿Dónde actúa la furosemida?','Túbulo proximal','Túbulo colector'],
+['esp','far','Hiperpotasemia','Espironolactona','el riesgo electrolítico de la espironolactona es la','Ahorra potasio. Con un IECA y riñón dañado, el riesgo se suma.','¿Qué alteración puede causar la espironolactona?','Hipopotasemia','Hipercalcemia'],
+['lit','far','0.6 a 1.2 mEq/L','Nivel de litio','el nivel terapéutico habitual del litio es de','Margen estrecho. Deshidratación y antiinflamatorios lo suben: temblor, vómito, confusión.','¿Cuál es el nivel terapéutico habitual del litio?','3.5 a 5.0 mEq/L','10 a 20 mEq/L'],
+['clo','far','Agranulocitosis','Clozapina','el efecto más temido de la clozapina es la','Se vigilan los neutrófilos con biometrías periódicas.','¿Cuál es el efecto más temido de la clozapina?','Tos seca','Cálculos biliares'],
+
+['g5','ren','Menor de 15','Falla renal (G5)','la etapa final de la enfermedad renal crónica, G5, es una TFG','Lo normal es de 90 o más. Cerca de aquí se planea diálisis o trasplante.','¿Qué TFG corresponde a la etapa G5?','Menor de 60','Menor de 45'],
+['ira','ren','0.3 mg/dL en 48 horas','Lesión renal aguda','basta para hablar de lesión renal aguda que la creatinina suba','También cuenta subir 1.5 veces en 7 días, u orinar menos de 0.5 mL/kg/h por 6 horas.','¿Qué aumento de creatinina define lesión renal aguda?','3 mg/dL en 48 horas','0.3 mg/dL en 1 año'],
+['acr','ren','Menos de 30 mg/g','Albuminuria normal','la relación albúmina/creatinina normal en orina es','Es de los primeros avisos de daño renal en diabetes. Se pide cada año.','¿Cuál es la relación albúmina/creatinina normal en orina?','Menos de 300 mg/g','Menos de 1,000 mg/g'],
+['dm','ren','126 mg/dL o más','Diabetes, glucosa en ayunas','se diagnostica diabetes con una glucosa en ayunas de','Sin síntomas claros hay que confirmarlo. También: HbA1c de 6.5 % o 200 a las 2 horas de la curva.','¿Qué glucosa en ayunas diagnostica diabetes?','100 mg/dL o más','110 mg/dL o más'],
+['pth','ren','10 a 65 pg/mL','Paratohormona','la paratohormona (PTH) intacta normal es de','Sube el calcio y baja el fósforo.','¿Cuál es la PTH intacta normal?','150 a 250 pg/mL','400 a 600 pg/mL'],
+['t4l','ren','0.8 a 1.8 ng/dL','T4 libre','la T4 libre normal es de','TSH alta con T4 libre baja: hipotiroidismo primario.','¿Cuál es la T4 libre normal?','5 a 12 ng/dL','20 a 30 ng/dL'],
+['c8','ren','5 a 25 µg/dL','Cortisol de la mañana','el cortisol normal a las 8 de la mañana es de','Pico al despertar, mínimo a medianoche. En Cushing se pierde ese ritmo.','¿Cuál es el cortisol normal a las 8 a. m.?','60 a 80 µg/dL','100 a 150 µg/dL'],
+['gra','ren','Enfermedad de Graves','Hipertiroidismo más común','la causa más común de hipertiroidismo es la','Anticuerpos que estimulan el receptor de TSH. Los ojos saltones son su sello.','¿Cuál es la causa más común de hipertiroidismo?','Tiroiditis de Hashimoto','Cáncer de tiroides'],
+['has','ren','Tiroiditis de Hashimoto','Hipotiroidismo autoinmune','donde hay suficiente yodo, la causa más común de hipotiroidismo es la','Anticuerpos contra la peroxidasa tiroidea (anti-TPO).','¿Qué causa más hipotiroidismo donde hay suficiente yodo?','Enfermedad de Graves','Enfermedad de Addison'],
+['add','ren','Potasio alto y sodio bajo','Enfermedad de Addison','en la enfermedad de Addison los electrolitos muestran','Falta aldosterona. La piel oscura es por exceso de ACTH.','¿Qué electrolitos esperas en Addison?','Potasio bajo y sodio alto','Calcio bajo y sodio alto'],
+['sia','ren','Sodio bajo','SIADH','el exceso de hormona antidiurética (SIADH) causa','Se retiene agua y el sodio se diluye. La orina sale concentrada.','¿Qué causa el SIADH?','Sodio alto','Potasio alto'],
+['cna','ren','8 mEq/L en 24 horas','Corregir sodio con cuidado','en una hiponatremia crónica con riesgo, no conviene subir el sodio más de','Si lo subes muy rápido puede haber desmielinización osmótica.','¿Cuál es un límite prudente para subir el sodio en hiponatremia crónica?','30 mEq/L en 24 horas','20 mEq/L en 6 horas'],
+['hkc','ren','Calcio intravenoso','Potasio alto con cambios en el electro','si el potasio alto ya altera el electro, lo primero es dar','Protege al corazón, pero no baja el potasio. Para eso: insulina con glucosa.','Hiperpotasemia con cambios en el electro: ¿qué va primero?','Furosemida oral','Bicarbonato oral'],
+['cil','ren','Glomerulonefritis','Cilindros eritrocitarios','los cilindros de eritrocitos en la orina apuntan a','Cilindros granulosos cafés: necrosis tubular aguda. De leucocitos: pielonefritis.','¿Qué sugieren los cilindros eritrocitarios?','Cistitis','Cálculo renal'],
+['oxa','ren','Oxalato de calcio','Cálculo renal más común','la mayoría de los cálculos renales son de','Prevención sencilla: mucha agua y poca sal. No hace falta quitar el calcio de la dieta.','¿De qué son la mayoría de los cálculos renales?','Cistina','Estruvita'],
+['feo','ren','Feocromocitoma','Cefalea, sudor y palpitaciones','cefalea, sudoración y palpitaciones en crisis, con presión alta, sugieren un','Se piden metanefrinas. Antes de operar: bloqueo alfa primero, beta después.','Crisis de cefalea, sudor, palpitaciones y presión alta: ¿qué piensas?','Hipotiroidismo','Enfermedad de Addison'],
+
+['sif','mic','Penicilina benzatínica','Sífilis temprana','la sífilis temprana se trata con','Una sola dosis intramuscular. La causa Treponema pallidum.','¿Con qué se trata la sífilis temprana?','Ciprofloxacino','Fluconazol'],
+['cha','mic','Sin dolor','Chancro sifilítico','el chancro de la sífilis primaria es una úlcera','El chancroide sí duele y lo causa Haemophilus ducreyi.','¿Cómo es el chancro de la sífilis primaria?','Muy doloroso','Con vesículas agrupadas'],
+['den','mic','Aedes aegypti','Mosquito del dengue','el dengue lo transmite el mosquito','También lleva zika y chikungunya. Pica sobre todo de día.','¿Qué mosquito transmite el dengue?','Anopheles','Culex'],
+['pal','mic','Anopheles','Mosquito del paludismo','el paludismo lo transmite la hembra del mosquito','El parásito es Plasmodium; P. falciparum es el más grave.','¿Qué mosquito transmite el paludismo?','Aedes aegypti','Triatoma'],
+['chg','mic','Trypanosoma cruzi','Enfermedad de Chagas','la enfermedad de Chagas la causa','La lleva la chinche besucona. Años después: corazón grande, megaesófago y megacolon.','¿Qué parásito causa la enfermedad de Chagas?','Leishmania','Giardia lamblia'],
+['sid','mic','Menos de 200/µL','CD4 en sida','una persona con VIH entra en etapa de sida con linfocitos CD4','Desde ahí se previene Pneumocystis con trimetoprima-sulfametoxazol.','¿Qué cifra de CD4 define sida?','Menos de 1,000/µL','Menos de 800/µL'],
+['cdi','mic','Clostridioides difficile','Diarrea por antibióticos','una diarrea intensa tras usar antibióticos obliga a pensar en','El alcohol en gel no mata sus esporas: lávate con agua y jabón.','Diarrea intensa tras antibióticos: ¿qué bacteria?','Helicobacter pylori','Listeria monocytogenes'],
+['col','mic','Vibrio cholerae','Agua de arroz','la diarrea abundante “en agua de arroz” es de','Mata por deshidratación. Lo que salva es reponer líquidos.','Diarrea “en agua de arroz”: ¿qué bacteria?','Shigella','Salmonella Typhi'],
+['cry','mic','Tinta china','Cryptococcus','Cryptococcus neoformans se ve clásicamente con','La cápsula queda como un halo claro. Hoy se prefiere el antígeno. Meningitis en VIH avanzado.','¿Qué tinción clásica muestra a Cryptococcus?','Ziehl-Neelsen','Tinción de Gram'],
+['kop','mic','Sarampión','Manchas de Koplik','las manchas de Koplik, blancas y dentro de la mejilla, son de','Aparecen antes que el exantema. Más las tres C: tos, coriza y conjuntivitis.','¿De qué enfermedad son las manchas de Koplik?','Varicela','Escarlatina'],
+['ebv','mic','Virus de Epstein-Barr','Mononucleosis','la mononucleosis infecciosa la causa casi siempre el','Fiebre, faringitis y ganglios. Con amoxicilina suele brotar un exantema. Cuidado con el bazo.','¿Qué virus causa la mayoría de las mononucleosis?','Rotavirus','Virus sincitial respiratorio'],
+['hbs','mic','Vacuna','Anti-HBs aislado','si solo sale positivo el anticuerpo anti-HBs, la inmunidad a hepatitis B viene de la','Si además hay anti-HBc, la inmunidad es por infección pasada. HBsAg positivo es infección actual.','Solo anti-HBs positivo: ¿de dónde viene la inmunidad?','Infección crónica','Infección aguda'],
+['tb4','mic','4 fármacos, luego 2','Tratamiento de tuberculosis','la tuberculosis sensible se trata clásicamente con','Isoniazida, rifampicina, pirazinamida y etambutol 2 meses; después isoniazida y rifampicina 4 meses.','¿Cuál es el esquema clásico de tuberculosis sensible?','1 fármaco por 10 días','2 fármacos por 1 mes'],
+['gbs2','mic','Estreptococo del grupo B','Sepsis neonatal temprana','una causa clave de sepsis en los primeros días de vida es el','Streptococcus agalactiae. Se busca en la madre con cultivo vaginal y rectal entre las semanas 36 y 37.','¿Qué bacteria se busca en la madre para prevenir sepsis neonatal?','Neumococo','Clostridium tetani'],
+['pro','mic','Proteus','Cálculos de estruvita','los cálculos de estruvita se asocian a infección por','Su ureasa vuelve alcalina la orina. Pueden llenar el riñón: cálculo coraliforme.','¿Qué bacteria se asocia con cálculos de estruvita?','Escherichia coli','Neumococo'],
+
+['rad','ana','Nervio radial','Mano caída','la mano caída, que no puede extender la muñeca, es lesión del','Típico tras fractura de la diáfisis del húmero o dormirse sobre el brazo.','Mano caída: ¿qué nervio se lesionó?','Nervio cubital','Nervio mediano'],
+['cub','ana','Nervio cubital','Mano en garra','la mano en garra del anular y meñique es lesión del','Pasa por detrás del codo: es el “hueso de la risa”.','Garra de anular y meñique: ¿qué nervio?','Nervio radial','Nervio axilar'],
+['mdn','ana','Nervio mediano','Túnel del carpo','en el síndrome del túnel del carpo se comprime el','Hormigueo en pulgar, índice y medio, peor de noche.','¿Qué nervio se comprime en el túnel del carpo?','Nervio cubital','Nervio radial'],
+['axi','ana','Nervio axilar','Luxación de hombro','en la luxación anterior del hombro el nervio en riesgo es el','Prueba la sensibilidad sobre el deltoides antes y después de reducir.','¿Qué nervio peligra en la luxación anterior de hombro?','Nervio frénico','Nervio cubital'],
+['per','ana','Nervio peroneo común','Pie caído','el pie caído suele ser lesión del','Rodea el cuello del peroné, muy expuesto. Cruzar mucho las piernas puede comprimirlo.','Pie caído: ¿qué nervio?','Nervio femoral','Nervio obturador'],
+['fre','ana','C3, C4 y C5','Nervio frénico','el diafragma lo mueven las raíces','“3, 4 y 5 mantienen vivo”. Una lesión medular por arriba detiene la respiración.','¿Qué raíces inervan el diafragma?','T1, T2 y T3','L1, L2 y L3'],
+['man','ana','4 músculos','Manguito rotador','el manguito rotador lo forman','Supraespinoso, infraespinoso, redondo menor y subescapular. El supraespinoso es el que más se rompe.','¿Cuántos músculos forman el manguito rotador?','2 músculos','7 músculos'],
+['lob','ana','3 derecho, 2 izquierdo','Lóbulos pulmonares','los lóbulos de cada pulmón son','El izquierdo cede espacio al corazón. Lo aspirado suele irse al derecho: su bronquio es más vertical.','¿Cuántos lóbulos tiene cada pulmón?','2 derecho, 3 izquierdo','3 derecho, 3 izquierdo'],
+['ver','ana','7, 12 y 5','Vértebras','las vértebras cervicales, torácicas y lumbares son','Truco de horarios: desayuno a las 7, comida a las 12, cena a las 5.','¿Cuántas vértebras cervicales, torácicas y lumbares hay?','5, 12 y 7','7, 10 y 6'],
+['hue','ana','206 huesos','Esqueleto adulto','el esqueleto de un adulto tiene','Al nacer son cerca de 270; varios se fusionan al crecer.','¿Cuántos huesos tiene un adulto?','156 huesos','306 huesos'],
+['nav','ana','Nervio, arteria, vena','Región inguinal','de afuera hacia adentro, en la ingle encuentras','La vena queda hacia la línea media. Palpa el pulso y busca la vena hacia adentro.','En la ingle, de lateral a medial, ¿cuál es el orden?','Vena, arteria, nervio','Arteria, nervio, vena'],
+['esc','ana','Escafoides','Hueso del carpo más fracturado','el hueso del carpo que más se fractura es el','Dolor en la tabaquera anatómica tras caer con la mano. La primera radiografía puede salir normal.','¿Qué hueso del carpo se fractura más?','Pisiforme','Ganchoso'],
+['lca','ana','Ligamento cruzado anterior','Prueba de Lachman','la prueba de Lachman positiva indica lesión del','Clásico: giro de rodilla, chasquido e hinchazón en pocas horas.','Lachman positivo: ¿qué se rompió?','Tendón de Aquiles','Ligamento colateral lateral'],
+['uri2','ana','Por debajo','Uréter y arteria uterina','el uréter pasa respecto a la arteria uterina','“El agua pasa bajo el puente”. Es clave en una histerectomía.','¿Cómo pasa el uréter respecto a la arteria uterina?','Por encima','No se cruzan'],
+['l4','ana','L4','Bifurcación de la aorta','la aorta abdominal se divide en las ilíacas a nivel de','Queda cerca del ombligo. Los aneurismas suelen estar por debajo de las renales.','¿A qué nivel se bifurca la aorta?','T8','S3'],
+
+['mcb','dig','Punto de McBurney','Dolor de apendicitis','el dolor de la apendicitis suele terminar en el','Empieza alrededor del ombligo y migra a la fosa ilíaca derecha.','¿Dónde suele localizarse el dolor de apendicitis?','Punto de Murphy','Hombro izquierdo'],
+['mur','dig','Colecistitis aguda','Signo de Murphy','si al palpar bajo las costillas derechas se corta la inspiración, piensa en','Es el signo de Murphy. El primer estudio es el ultrasonido.','Signo de Murphy positivo: ¿qué piensas?','Apendicitis aguda','Pancreatitis aguda'],
+['cht','dig','Colangitis','Tríada de Charcot','fiebre, ictericia y dolor en el cuadrante superior derecho son','Si se suman choque y confusión es la péntada de Reynolds. Hay que drenar la vía biliar.','Fiebre, ictericia y dolor en hipocondrio derecho: ¿qué es?','Gastritis','Diverticulitis'],
+['pan','dig','Cálculos y alcohol','Causas de pancreatitis','las dos causas más comunes de pancreatitis aguda son','El dolor va en cinturón hacia la espalda. Pide lipasa y ultrasonido.','¿Cuáles son las dos causas más comunes de pancreatitis aguda?','Virus y trauma','Café y picante'],
+['ulc','dig','H. pylori y AINE','Causas de úlcera péptica','la mayoría de las úlceras pépticas se deben a','Investiga siempre la bacteria y pregunta por ibuprofeno, naproxeno o aspirina.','¿Qué causa la mayoría de las úlceras pépticas?','Estrés y picante','Café y tabaco'],
+['cro','dig','De la boca al ano','Enfermedad de Crohn','la enfermedad de Crohn puede afectar','Va a saltos y atraviesa toda la pared. La colitis ulcerosa empieza en el recto y es continua.','¿Qué parte puede afectar la enfermedad de Crohn?','Solo el recto','Solo el estómago'],
+['cel','dig','Antitransglutaminasa IgA','Enfermedad celíaca','la primera prueba para celiaquía es la','Se hace mientras aún come gluten y midiendo IgA total. Se confirma con biopsia.','¿Cuál es la primera prueba para enfermedad celíaca?','Antimitocondriales','Factor reumatoide'],
+['pbe','dig','250/µL o más','Peritonitis bacteriana espontánea','en un cirrótico con ascitis, hay peritonitis bacteriana con neutrófilos de','Se punciona la ascitis y se empieza antibiótico sin esperar el cultivo.','¿Qué cifra de neutrófilos en ascitis diagnostica peritonitis bacteriana espontánea?','5/µL o más','5,000/µL o más'],
+['lac2','dig','Lactulosa','Encefalopatía hepática','el tratamiento inicial de la encefalopatía hepática es la','Atrapa amonio en el colon. Meta: 2 o 3 evacuaciones blandas al día.','¿Qué se da primero en la encefalopatía hepática?','Morfina','Diazepam'],
+['fin','dig','Células parietales','Factor intrínseco','el factor intrínseco lo producen las','También hacen el ácido. Sin factor intrínseco no se absorbe la B12: anemia perniciosa.','¿Qué células producen el factor intrínseco?','Células principales','Células G'],
+['ile','dig','Íleon terminal','Absorción de B12','la vitamina B12 se absorbe en el','El hierro en el duodeno, el folato en el yeyuno. Orden: hierro, folato, B12.','¿Dónde se absorbe la vitamina B12?','Estómago','Colon'],
+['mel','dig','Tubo digestivo alto','Melena','las heces negras, pegajosas y fétidas sugieren sangrado del','Por arriba del ángulo de Treitz. El hierro oral también oscurece, pero no huele igual.','¿Qué origen sugiere la melena?','Recto','Hemorroides'],
+['cou','dig','Tumor de páncreas','Signo de Courvoisier','ictericia sin dolor con vesícula palpable hace pensar en','Si fueran cálculos, la vesícula suele estar cicatrizada y no se distiende.','Ictericia indolora con vesícula palpable: ¿qué sospechas?','Hepatitis A','Colecistitis'],
+['wil','dig','Cobre','Enfermedad de Wilson','en la enfermedad de Wilson se acumula','Hígado, cerebro y anillos de Kayser-Fleischer en el ojo. La ceruloplasmina suele estar baja.','¿Qué se acumula en la enfermedad de Wilson?','Hierro','Plomo'],
+['bar','dig','Adenocarcinoma','Esófago de Barrett','el esófago de Barrett aumenta el riesgo de','Años de reflujo cambian el epitelio plano por uno de tipo intestinal.','¿Qué cáncer se asocia al esófago de Barrett?','Linfoma','Melanoma'],
+
+['ter','emb','37 semanas','Embarazo a término','un embarazo se considera a término desde las','Antes es pretérmino. El total son 40 semanas, o 280 días desde la última regla.','¿Desde cuándo es a término un embarazo?','32 semanas','42 semanas'],
+['nae','emb','+7 días, −3 meses','Regla de Naegele','la fecha probable de parto se calcula, desde la última regla, con','Y se suma un año cuando toca. Última regla 10 de junio: parto cerca del 17 de marzo.','¿Cuál es la regla de Naegele?','+14 días, −6 meses','+1 día, −2 meses'],
+['fol','emb','0.4 mg al día','Ácido fólico','para prevenir defectos del tubo neural se toma ácido fólico en dosis de','Desde al menos un mes antes de embarazarse. Con antecedente, la dosis es de 4 mg.','¿Cuánto ácido fólico previene defectos del tubo neural?','0.004 mg al día','40 mg al día'],
+['pre','emb','140/90 tras la semana 20','Preeclampsia','se sospecha preeclampsia con una presión de','Más proteinuria o daño de algún órgano. Con 160/110 ya es grave.','¿Qué presión hace sospechar preeclampsia?','120/80 tras la semana 20','130/80 en la semana 8'],
+['sul','emb','Sulfato de magnesio','Prevención de eclampsia','para prevenir y tratar las convulsiones de la eclampsia se usa','Vigila reflejos, respiración y orina. El antídoto es el gluconato de calcio.','¿Qué previene las convulsiones de la eclampsia?','Diazepam oral','Hierro intravenoso'],
+['hel','emb','Hemólisis, enzimas altas, plaquetas bajas','Síndrome HELLP','HELLP significa','Es una forma grave de preeclampsia. Puede doler en epigastrio y confundirse con gastritis.','¿Qué describe el síndrome HELLP?','Fiebre, ictericia y dolor','Anemia, fiebre y exantema'],
+['fcf','emb','110 a 160 lpm','Frecuencia cardiaca fetal','la frecuencia cardiaca fetal normal es de','Mucho más rápida que la de la madre: así sabes a quién estás oyendo.','¿Cuál es la frecuencia cardiaca fetal normal?','60 a 100 lpm','180 a 220 lpm',['Bradicardia fetal','Taquicardia fetal']],
+['dge','emb','Semanas 24 a 28','Tamiz de diabetes gestacional','la diabetes gestacional se busca en las','Es cuando la placenta produce más hormonas que frenan la insulina.','¿Cuándo se busca la diabetes gestacional?','Semanas 4 a 6','Semanas 38 a 40'],
+['o92','emb','92, 180 y 153 mg/dL','Curva de 75 g en el embarazo','los cortes de la curva de 75 g (ayuno, 1 hora y 2 horas) son','Con un solo valor igualado o superado se diagnostica.','¿Cuáles son los cortes de la curva de 75 g en el embarazo?','126, 250 y 200 mg/dL','70, 100 y 90 mg/dL'],
+['omb','emb','Ombligo','Fondo uterino a las 20 semanas','a las 20 semanas el fondo uterino llega al','De la semana 20 a la 34, los centímetros coinciden más o menos con las semanas.','¿A dónde llega el fondo uterino a las 20 semanas?','Pubis','Apéndice xifoides'],
+['ato','emb','Atonía uterina','Hemorragia posparto','la causa más común de hemorragia posparto es la','Primero masaje uterino y oxitocina. Las 4 T: tono, trauma, tejido y trombina.','¿Cuál es la causa más común de hemorragia posparto?','Desgarro vaginal','Alteración de la coagulación'],
+['ect','emb','Trompa de Falopio','Embarazo ectópico','la mayoría de los embarazos ectópicos están en la','Sobre todo en el ámpula. Dolor, sangrado y prueba positiva: descártalo siempre.','¿Dónde está la mayoría de los embarazos ectópicos?','Ovario','Cérvix'],
+['ppr','emb','Sangrado sin dolor','Placenta previa','la placenta previa se presenta típicamente como','No hagas tacto vaginal hasta tener ultrasonido. Con dolor y útero duro, piensa en desprendimiento.','¿Cómo se presenta típicamente la placenta previa?','Dolor con útero duro','Fiebre con flujo fétido'],
+['rho','emb','Semana 28','Inmunoglobulina anti-D','a la madre Rh negativa no sensibilizada se le da anti-D cerca de la','Y otra dosis en las 72 horas tras el parto si el bebé es Rh positivo.','¿Cuándo se da anti-D de rutina a la madre Rh negativa?','Semana 8','Semana 40'],
+['lh','emb','LH','Pico que dispara la ovulación','la ovulación la dispara el pico de','Ocurre cerca de 36 horas después de que empieza a subir. Es lo que miden las tiras de ovulación.','¿Qué hormona dispara la ovulación con su pico?','Prolactina','Progesterona'],
+
+['apg','nin','1 y 5 minutos','Apgar','el Apgar se evalúa a los','Cinco signos, de 0 a 2 cada uno. No se usa para decidir si reanimas: eso va antes.','¿Cuándo se evalúa el Apgar?','10 y 30 minutos','1 y 2 horas'],
+['ap7','nin','7 a 10','Apgar tranquilizador','un Apgar tranquilizador es de','Mide color, pulso, reflejos, tono y respiración.','¿Qué Apgar es tranquilizador?','4 a 6','1 a 3'],
+['pbn','nin','Menos de 2,500 g','Bajo peso al nacer','se llama bajo peso al nacer cuando el bebé pesa','Muy bajo: menos de 1,500 g. Extremo: menos de 1,000 g.','¿Qué se considera bajo peso al nacer?','Menos de 3,500 g','Menos de 3,000 g'],
+['pdb','nin','Se triplica','Peso al año','al cumplir un año, el peso de nacimiento','Se duplica cerca de los 5 meses y se triplica al año.','¿Qué pasa con el peso de nacimiento al año?','Se mantiene igual','Se multiplica por 6'],
+['frn','nin','30 a 60 rpm','Respiración del recién nacido','la frecuencia respiratoria normal del recién nacido es de','Más de 60, quejido o aleteo nasal: dificultad respiratoria.','¿Cuál es la frecuencia respiratoria normal del recién nacido?','12 a 20 rpm','80 a 100 rpm',['Bradipnea','Taquipnea']],
+['r31','nin','3 : 1','Reanimación neonatal','en la reanimación del recién nacido la relación compresión-ventilación es','Lo más importante es ventilar bien. Se comprime si, ventilando, la frecuencia sigue debajo de 60.','¿Cuál es la relación compresión-ventilación neonatal?','30 : 2','10 : 1'],
+['fon','nin','12 a 18 meses','Fontanela anterior','la fontanela anterior suele cerrar entre los','La posterior cierra mucho antes, hacia los 2 meses. Hundida: deshidratación. Abombada: presión alta.','¿Cuándo suele cerrar la fontanela anterior?','1 a 2 meses','4 a 5 años'],
+['son','nin','2 meses','Sonrisa social','la sonrisa social aparece hacia los','Hitos: 2 sonríe, 6 se sienta, 12 camina.','¿A qué edad aparece la sonrisa social?','7 meses','12 meses'],
+['cam','nin','12 meses','Primeros pasos','la mayoría de los niños da sus primeros pasos cerca de los','Si a los 18 meses no camina, hay que valorarlo.','¿A qué edad suelen darse los primeros pasos?','5 meses','30 meses'],
+['lam','nin','6 meses','Lactancia exclusiva','la lactancia materna exclusiva se recomienda hasta los','Después se añaden alimentos y se continúa el pecho hasta los 2 años o más.','¿Hasta cuándo se recomienda lactancia exclusiva?','2 meses','18 meses'],
+['vkn','nin','Vitamina K','Inyección al nacer','para prevenir hemorragias, al recién nacido se le pone','Nace con pocas reservas y su intestino aún no tiene bacterias que la fabriquen.','¿Qué vitamina se pone al nacer para prevenir hemorragias?','Vitamina A','Vitamina C'],
+['vsr','nin','Virus sincitial respiratorio','Bronquiolitis','la causa más común de bronquiolitis es el','Menores de 2 años con sibilancias. El tratamiento es de soporte: oxígeno e hidratación.','¿Qué causa la mayoría de las bronquiolitis?','Neumococo','Rotavirus'],
+['cru','nin','Tos perruna','Crup','el signo típico del crup es la','Suele ser por parainfluenza. Dexametasona, y adrenalina nebulizada si es grave.','¿Cuál es el signo típico del crup?','Tos con flemas verdes','Manchas de Koplik'],
+['kaw','nin','Aneurismas coronarios','Enfermedad de Kawasaki','la complicación más temida del Kawasaki son los','Fiebre de 5 días o más, ojos rojos, labios agrietados, exantema y ganglio. Inmunoglobulina y aspirina.','¿Qué complicación se teme en el Kawasaki?','Cálculos renales','Úlceras gástricas'],
+['inv','nin','Invaginación intestinal','Jalea de grosella','un bebé con llanto por cólicos y heces en “jalea de grosella” sugiere','El ultrasonido muestra una diana. A menudo se resuelve con un enema.','Cólicos y heces en jalea de grosella: ¿qué piensas?','Estenosis pilórica','Alergia al polen'],
+['pil','nin','Estenosis pilórica','Vómito en proyectil','un bebé de un mes con vómito en proyectil, sin bilis, sugiere','Se palpa una “oliva”. Pierde ácido: alcalosis con cloro y potasio bajos.','Vómito en proyectil sin bilis al mes de vida: ¿qué piensas?','Invaginación','Apendicitis'],
+['fal4','nin','Tetralogía de Fallot','Cardiopatía cianógena','la cardiopatía cianógena más común es la','La cardiopatía más común en general, sin contar la aorta bicúspide, es la comunicación interventricular.','¿Cuál es la cardiopatía cianógena más común?','Comunicación interauricular','Coartación aórtica'],
+['421','nin','4-2-1','Líquidos de mantenimiento','los líquidos por hora en niños se calculan con la regla','4 mL/kg los primeros 10 kg, 2 los siguientes 10 y 1 el resto. Niño de 25 kg: 65 mL/h.','¿Qué regla calcula los líquidos de mantenimiento por hora?','10-10-10','8-6-4'],
+
+['vta','bio','Vitamina A','Ceguera nocturna','la ceguera nocturna es por falta de','Es parte de la rodopsina de la retina. En exceso daña al feto.','¿Qué vitamina falta en la ceguera nocturna?','Vitamina K','Vitamina B12'],
+['vb3','bio','Niacina (B3)','Pelagra','la pelagra es por falta de','Las 3 D: dermatitis, diarrea y demencia.','Dermatitis, diarrea y demencia: ¿qué falta?','Tiamina (B1)','Vitamina E'],
+['vc','bio','Vitamina C','Escorbuto','el escorbuto es por falta de','Sin ella el colágeno no se entrecruza: encías que sangran y heridas que no cierran.','¿Qué vitamina falta en el escorbuto?','Vitamina D','Vitamina A'],
+['vd','bio','Raquitismo','Falta de vitamina D en niños','la falta de vitamina D en los niños causa','En adultos se llama osteomalacia.','¿Qué causa la falta de vitamina D en niños?','Escorbuto','Pelagra'],
+['adek','bio','A, D, E y K','Vitaminas liposolubles','las vitaminas que se disuelven en grasa son','Se almacenan, así que pueden acumularse. Faltan cuando se absorbe mal la grasa.','¿Cuáles son las vitaminas liposolubles?','B y C','A, B y C'],
+['vk','bio','II, VII, IX y X','Factores que usan vitamina K','los factores de coagulación que dependen de vitamina K son','También las proteínas C y S. Truco: 2, 7, 9 y 10. El VII cae primero.','¿Qué factores dependen de la vitamina K?','V, VIII, XI y XII','I, III, V y XIII'],
+['cal','bio','9 kcal','Energía de un gramo de grasa','un gramo de grasa aporta','Carbohidratos y proteínas aportan 4. El alcohol, 7.','¿Cuántas kcal aporta un gramo de grasa?','4 kcal','15 kcal'],
+['gli','bio','2 ATP','Ganancia de la glucólisis','la glucólisis deja una ganancia neta de','Ocurre en el citosol y no necesita oxígeno. La mitocondria produce el resto.','¿Cuál es la ganancia neta de la glucólisis?','12 ATP','32 ATP'],
+['pfk','bio','Fosfofructocinasa-1','Paso limitante de la glucólisis','la enzima que marca el ritmo de la glucólisis es la','El ATP la frena y el AMP la acelera.','¿Cuál es la enzima limitante de la glucólisis?','Lactasa','HMG-CoA reductasa'],
+['hmg','bio','HMG-CoA reductasa','Blanco de las estatinas','la enzima limitante para fabricar colesterol es la','Es justo la que bloquean las estatinas.','¿Qué enzima bloquean las estatinas?','Lipasa pancreática','Xantina oxidasa'],
+['aug','bio','AUG','Codón de inicio','la traducción de una proteína empieza en el codón','Codifica metionina. Los de paro son UAA, UAG y UGA.','¿Cuál es el codón de inicio?','UAA','UGA'],
+['46','bio','46 cromosomas','Célula humana','una célula humana normal tiene','23 pares. Óvulos y espermatozoides tienen solo 23.','¿Cuántos cromosomas tiene una célula somática humana?','23 cromosomas','48 cromosomas'],
+['mit','bio','De la madre','ADN mitocondrial','el ADN mitocondrial se hereda','Una madre afectada puede pasarlo a todos sus hijos; un padre, a ninguno.','¿De quién se hereda el ADN mitocondrial?','Del padre','De ambos por igual'],
+['t21','bio','Trisomía 21','Síndrome de Down','el síndrome de Down se debe a','Edwards es la 18 y Patau la 13. Truco: a mayor número, mejor sobrevida.','¿Qué alteración causa el síndrome de Down?','Trisomía 18','Monosomía X'],
+['g6p','bio','G6PD','Hemólisis por habas','la anemia hemolítica tras comer habas o tomar ciertos fármacos es por falta de','El eritrocito queda sin defensa contra la oxidación. En el frotis: cuerpos de Heinz.','Hemólisis tras comer habas: ¿qué enzima falta?','Lactasa','Amilasa'],
+['co1','bio','Colágeno tipo I','Proteína del hueso','la proteína principal del hueso es el','El tipo II está en el cartílago, el IV en la membrana basal. En la osteogénesis imperfecta falla el I.','¿Cuál es la proteína principal del hueso?','Colágeno tipo II','Queratina'],
+['ure','bio','Hígado','Ciclo de la urea','el ciclo de la urea ocurre en el','Convierte amonio tóxico en urea, que el riñón elimina.','¿Dónde ocurre el ciclo de la urea?','Riñón','Músculo'],
+
+['bab','sig','Vía piramidal','Signo de Babinski','un Babinski en el adulto, con el dedo gordo hacia arriba, indica lesión de la','En bebés es normal hasta cerca de los 12 a 24 meses.','¿Qué indica un Babinski positivo en el adulto?','El músculo','El nervio óptico'],
+['chv','sig','Calcio bajo','Signo de Chvostek','si al golpear frente a la oreja se contrae la cara, sospecha','Se acompaña del Trousseau: la mano se contrae al inflar el baumanómetro.','Signos de Chvostek y Trousseau: ¿qué sospechas?','Sodio alto','Potasio alto'],
+['ker','sig','Irritación meníngea','Kernig y Brudzinski','los signos de Kernig y Brudzinski indican','Si faltan, no descartan meningitis: son poco sensibles.','¿Qué indican Kernig y Brudzinski?','Lesión del cerebelo','Fractura de cráneo'],
+['rov','sig','Apendicitis','Signo de Rovsing','si presionas la fosa ilíaca izquierda y duele la derecha, piensa en','Es el signo de Rovsing. Otros: psoas y obturador.','Signo de Rovsing positivo: ¿qué piensas?','Colecistitis','Pielonefritis'],
+['cul','sig','Pancreatitis hemorrágica','Cullen y Grey Turner','un moretón alrededor del ombligo o en los flancos puede avisar de','Cullen: ombligo. Grey Turner: flancos. Es sangrado retroperitoneal; no es exclusivo del páncreas.','Moretón periumbilical o en flancos: ¿causa clásica?','Hepatitis viral','Gastritis'],
+['kus','sig','Acidosis metabólica','Respiración de Kussmaul','la respiración profunda y rápida de Kussmaul compensa una','Clásica de la cetoacidosis diabética, con aliento a fruta.','¿Qué compensa la respiración de Kussmaul?','Alcalosis metabólica','Anemia leve'],
+['par2','sig','10 mmHg','Pulso paradójico','el pulso paradójico es una caída de la sistólica al inspirar mayor de','Piensa en taponamiento cardiaco o asma grave.','¿Qué caída sistólica al inspirar define el pulso paradójico?','1 mmHg','50 mmHg'],
+['vno','sig','Cáncer abdominal','Nódulo de Virchow','un ganglio supraclavicular izquierdo duro hace sospechar','Es el nódulo de Virchow. Clásico: cáncer gástrico.','Ganglio supraclavicular izquierdo duro: ¿qué sospechas?','Faringitis','Caries dental'],
+['osl','sig','Endocarditis infecciosa','Nódulos de Osler','los nódulos dolorosos en los dedos y un soplo nuevo sugieren','Osler: con dolor. Janeway: sin dolor, en palmas y plantas. Pide hemocultivos.','Nódulos de Osler y soplo nuevo: ¿qué piensas?','Artritis reumatoide','Pericarditis viral'],
+['pha','sig','Túnel del carpo','Phalen y Tinel','los signos de Phalen y Tinel en la muñeca apuntan a','Phalen: muñecas flexionadas un minuto. Tinel: percutir el nervio.','Phalen y Tinel positivos en la muñeca: ¿qué piensas?','Fractura de escafoides','Gota'],
+['las','sig','Radiculopatía lumbar','Signo de Lasègue','si al levantar la pierna estirada el dolor baja por ella, sugiere','Suele ser hernia discal L4-L5 o L5-S1.','Lasègue positivo: ¿qué sugiere?','Artrosis de cadera','Trombosis venosa'],
+['mar','sig','Lupus','Eritema en alas de mariposa','el eritema en mejillas y nariz que respeta los surcos hace pensar en','Respeta el surco nasogeniano; la rosácea suele no respetarlo. Primera prueba: anticuerpos antinucleares.','Eritema malar que respeta los surcos: ¿qué piensas?','Sarampión','Gota'],
+['aca','sig','Resistencia a la insulina','Acantosis nigricans','la piel oscura y aterciopelada en cuello y axilas sugiere','No es suciedad ni se quita tallando. Pide glucosa. Si aparece de golpe en un mayor, busca cáncer.','¿Qué sugiere la acantosis nigricans?','Falta de vitamina C','Anemia'],
+['raw','sig','Blanco, azul, rojo','Fenómeno de Raynaud','en el fenómeno de Raynaud los dedos cambian de color así:','Con frío o estrés. Si se acompaña de úlceras o piel dura, busca esclerodermia.','¿Cuál es la secuencia del Raynaud?','Verde, amarillo, negro','Rojo, café, morado'],
+['god','sig','Edema por líquido','Signo de godet','si al presionar la pierna queda un hoyito, hay','Es el signo de godet: corazón, riñón, hígado o venas. En el mixedema no deja hoyito.','¿Qué indica el signo de godet?','Deshidratación','Fractura']
+];
+
+F.push(...MORE.map(([id,t,n,l,f,h,q,a,b,r])=>({id,t,n,l,f,h,q,w:[a,b],r})));
+for(const f of F){for(const k of ['n','f','h','q'])f[k]=f[k].replace(/ %/g,'\u00a0%');f.w=f.w.map(x=>x.replace(/ %/g,'\u00a0%'))}
+const $=i=>document.getElementById(i),by=Object.fromEntries(F.map(f=>[f.id,f]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const GAP=[0,1,3,7,16,35],KEY='sabias-que-v1';
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const midnight=n=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return d.getTime()};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// Guardado: p[id] = {b: nivel 0-5, d: cuándo toca, s: última respuesta} · m[id] = dato propio {q,n,h,s, x: borrado}
+const newest=(a,b,ok)=>{const o={...a};for(const [k,v] of Object.entries(b||{}))if(ok(k)&&v&&(!o[k]||v.s>o[k].s))o[k]=v;return Object.fromEntries(Object.keys(o).sort().map(k=>[k,o[k]]))};
+const merge=(a,b)=>({p:newest(a?.p||{},b?.p,k=>by[k]||k.startsWith('m_')),m:newest(a?.m||{},b?.m,k=>k.startsWith('m_')),days:[...new Set([...(a?.days||[]),...(b?.days||[])])].sort()});
+let P=merge({},{});
+try{P=merge(P,JSON.parse(localStorage.getItem(KEY)))}catch{}
+let ref=null,busy=false,dirty=false;
+const sync=async()=>{ // lee, une y guarda: así el teléfono y la compu no se pisan
+  if(!ref)return;if(busy){dirty=true;return}busy=true;
+  try{do{dirty=false;const s=await ref.get();if(s.metadata?.fromCache)break;
+    const old=s.exists?s.data():{};P=merge(P,old);
+    if(JSON.stringify(merge({},old))!==JSON.stringify(P))await ref.set(JSON.parse(JSON.stringify(P)));
+  }while(dirty)}catch{}busy=false;stat()};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}sync()};
+
+// Los datos propios entran ya escapados: el resto del código los pinta igual que los demás
+const wrap=(id,m)=>({id,t:'own',own:1,n:esc(m.n),l:esc(m.q),q:esc(m.q),h:esc(m.h||''),f:''});
+const own=()=>Object.entries(P.m).filter(([,m])=>!m.x).sort((a,b)=>b[1].s-a[1].s).map(([id,m])=>wrap(id,m));
+const get=id=>by[id]||(P.m[id]&&!P.m[id].x?wrap(id,P.m[id]):null);
+const every=()=>[...own(),...F],missed=f=>P.p[f.id]?.b===0,name=f=>f.own?'Mis datos':T[f.t];
+
+const clean=()=>({id:'',q:'',n:'',h:''});
+let S={view:'study',topic:'all',steps:[],i:0,ids:[],opts:[],pick:null,show:false,q:'',form:clean(),msg:'',gone:''};
+const pool=()=>S.topic==='own'?own():every().filter(f=>S.topic==='all'||(S.topic==='bad'?missed(f):f.t===S.topic));
+const round=()=>{
+  const now=Date.now(),all=pool(),last=new Set(S.ids);
+  const due=mix(all.filter(f=>P.p[f.id]&&P.p[f.id].d<=now)).sort((a,b)=>last.has(a.id)-last.has(b.id)||P.p[a.id].b-P.p[b.id].b);
+  const fresh=mix(all.filter(f=>!P.p[f.id]));
+  const rest=all.filter(f=>P.p[f.id]&&P.p[f.id].d>now).sort((a,b)=>P.p[a.id].s-P.p[b.id].s);
+  const got=[...due.slice(0,2),...fresh,...due.slice(2),...rest].slice(0,3);
+  S.ids=got.map(f=>f.id);
+  S.steps=[...got.filter(f=>!P.p[f.id]).map(f=>['fact',f.id]),...mix(got).map(f=>['ask',f.id])];
+  S.i=0;prep()};
+const prep=()=>{S.pick=null;S.show=false;const s=S.steps[S.i],f=s&&get(s[1]);S.opts=s?.[0]==='ask'&&f?.w?mix([f.n,...f.w]):[]};
+const grade=ok=>{
+  const [,id,retry]=S.steps[S.i],o=P.p[id];
+  if(!retry||!ok){const early=o&&o.d>Date.now(),b=ok?(early?o.b:Math.min((o?.b||0)+1,5)):0;P.p[id]={b,d:ok?(early?o.d:midnight(GAP[b])):Date.now(),s:Date.now()}}
+  if(!ok&&(retry||0)<2)S.steps.push(['ask',id,(retry||0)+1]);
+  if(!P.days.includes(today()))P.days.push(today());
+  save()};
+const answer=k=>{if(S.pick!==null||!S.opts[k])return;S.pick=k;grade(S.opts[k]===get(S.steps[S.i][1]).n);draw()};
+const next=()=>{S.i++;prep();draw()};
+
+const range=f=>{if(!f.r)return'';const m=f.n.match(/^([\d.,]+) a ([\d.,]+)/);
+  return`<div class="range"><b></b><b>Normal</b><b></b><span>${f.r[0]}<br>menos de ${m[1]}</span><span>${f.r[1]}<br>más de ${m[2]}</span></div>`};
+const wide=f=>f.n.length>30||/\S{15}/.test(f.n);
+const big=f=>`<p class="big${wide(f)?' xl':f.n.length>13?' long':''}">${f.n}</p>`;
+const stat=()=>{
+  const all=every(),n=all.filter(f=>P.p[f.id]).length,d=P.days.length;
+  $('stat').textContent=n?`${n} de ${all.length} datos vistos, en ${d} ${d===1?'día':'días'} de estudio.`:`${all.length} datos. Cada ronda son 3 y dura cerca de un minuto.`;
+  for(const o of $('topic').options){const v=o.value;let t;
+    if(v==='all')t=`Todo (${all.length})`;else if(v==='bad')t=`Mis fallos (${all.filter(missed).length})`;else if(v==='own')t=`Mis datos (${own().length})`;
+    else{const g=F.filter(f=>f.t===v);t=`${T[v]}, ${g.filter(f=>P.p[f.id]).length} de ${g.length}`}
+    if(o.textContent!==t)o.textContent=t}
+  $('topic').value=S.topic};
+const listing=()=>{
+  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),q=norm(esc(S.q.trim()));
+  const hit=pool().filter(f=>norm([f.l,f.n,f.f,f.h,f.q,name(f)].join(' ')).includes(q));
+  $('list').innerHTML=hit.length?['own',...Object.keys(T)].map(t=>{const r=hit.filter(f=>f.t===t);return r.length?`<h2>${name(r[0])}</h2><div class="box">${r.map(f=>{const o=P.p[f.id];return`<details><summary class="row${f.n.length>16?' col':''}"><span>${f.l}<small>${!o?'Nuevo':o.b>=3?'Dominado':o.b?'Aprendiendo':'Para repasar'}</small></span><b>${f.n}</b></summary><p>${f.h||'Sin pista.'}</p></details>`}).join('')}</div>`:''}).join('')
+    :`<p style="padding:24px 0">${S.q?`Nada con “${esc(S.q)}”. Prueba otra palabra o elige “Todo”.`:S.topic==='bad'?'No tienes fallos pendientes.':'Aún no tienes datos tuyos. Ponlos en “Agregar”.'}</p>`};
+const adding=()=>{
+  const m=own();
+  $('main').innerHTML=`<form class="card" id="form"><h2>${S.form.id?'Editar dato':'Agrega un dato tuyo'}</h2>
+<label for="own-q">Pregunta<input id="own-q" maxlength="200" required placeholder="¿Qué nervio mueve el deltoides?"></label>
+<label for="own-n">Respuesta corta<input id="own-n" maxlength="100" required placeholder="Nervio axilar"></label>
+<label for="own-h">Pista para recordarlo, si quieres<input id="own-h" maxlength="300" placeholder="Se lesiona al luxarse el hombro"></label>
+<p id="msg" role="status"></p><button class="go">${S.form.id?'Guardar cambios':'Guardar dato'}</button></form>
+<div id="list">${m.length?`<h2>Mis datos</h2><div class="box">${m.map(f=>`<div class="row mine"><span>${f.q}<small>${f.n}</small></span><span class="acts"><button data-e="${esc(f.id)}">Editar</button><button data-x="${esc(f.id)}">Borrar</button></span></div>`).join('')}</div>`:''}</div>`;
+  for(const k of ['q','n','h']){const e=$('own-'+k);e.value=S.form[k];e.oninput=()=>{S.form[k]=e.value;snap()}}
+  $('msg').textContent=S.msg;
+  if(S.gone){const b=document.createElement('button');b.type='button';b.className='undo';b.textContent='Deshacer';b.onclick=()=>{const o=P.m[S.gone];if(o)P.m[S.gone]={...o,x:0,s:Date.now()};S.gone='';S.msg='Recuperado.';save();draw()};$('msg').append(' ',b)}
+  $('form').onsubmit=e=>{e.preventDefault();const f=S.form,q=f.q.trim(),n=f.n.trim();S.gone='';
+    if(!q||!n){S.msg='Faltan la pregunta o la respuesta.';$('msg').textContent=S.msg;return}
+    const id=f.id||'m_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    P.m[id]={q,n,h:f.h.trim(),s:Date.now(),x:0};S.msg=f.id?'Cambios guardados.':'Guardado. Ya sale en tus rondas.';S.form=clean();save();draw();$('own-q').focus({preventScroll:true})};
+  $('list').onclick=e=>{const {e:ed,x}=e.target.dataset;
+    if(ed){const o=P.m[ed];S.form={id:ed,q:o.q,n:o.n,h:o.h||''};S.msg='';S.gone='';draw();$('own-q').focus()}
+    if(x){P.m[x]={...P.m[x],x:1,s:Date.now()};if(S.form.id===x)S.form=clean();S.gone=x;S.msg='Dato borrado.';save();draw();$('msg').scrollIntoView({block:'center'})}}};
+const draw=()=>{
+  const v=S.view;let s=S.steps[S.i];
+  if(v==='study'&&(S.steps.some(x=>!get(x[1]))||S.ids.some(x=>!get(x)))){round();s=S.steps[S.i]}
+  for(const k of ['study','list','add'])$('go-'+k).setAttribute('aria-pressed',k===v);
+  $('pick').style.display=v==='add'?'none':'';
+  $('bar').style.display=v==='study'&&S.steps.length?'':'none';
+  $('bar').innerHTML=S.steps.map((_,i)=>`<i class="${i<S.i||(i===S.i&&S.pick!==null)?'on':''}"></i>`).join('');
+  stat();snap();
+  if(v==='add')return adding();
+  if(v==='list'){$('main').innerHTML=`<input id="q" type="search" placeholder="Buscar: potasio, antídoto, Glasgow" aria-label="Buscar un dato"><p class="tip">Toca un dato para ver su pista.</p><div id="list"></div>`;$('q').value=S.q;$('q').oninput=e=>{S.q=e.target.value;listing();snap()};return listing()}
+  let h;
+  if(!S.steps.length)h=S.topic==='own'?`<h2>Aún no tienes datos tuyos</h2><p class="hook">Agrega lo que te pida tu profesor y saldrá en tus rondas.</p><button class="go" id="act" data-go="add">Agregar un dato</button>`
+    :`<h2>No tienes fallos pendientes</h2><p class="hook">Aquí aparece lo que contestes mal, hasta que lo aciertes en otra ronda.</p><button class="go" id="act" data-go="all">Estudiar de todo</button>`;
+  else if(!s)h=`<h2>Ronda lista</h2><ul class="recap">${S.ids.map(get).map(f=>`<li${f.n.length>16?' class="col"':''}><span>${f.l}</span><b>${f.n}</b></li>`).join('')}</ul><p class="hook">Puedes parar aquí, esta ronda ya cuenta. Lo que fallaste vuelve pronto y lo que ya sabes vuelve en unos días.</p><button class="go" id="act" data-go="round">Otra ronda</button>`;
+  else{const f=get(s[1]),lead=`<p class="lead">${s[2]?'Otra vez, ahora sí':name(f)}</p>`,hook=f.h?`<p class="hook">${f.h}</p>`:'';
+    if(s[0]==='fact')h=`${lead}<h2>${f.own?f.q:`¿Sabías que ${f.f}…`}</h2>${big(f)}${range(f)}${hook}<button class="go" id="act" data-go="next">Siguiente</button>`;
+    else if(f.own)h=`${lead}<h2>${f.q}</h2>${S.show?`${big(f)}${hook}<div class="two"><button class="go alt" data-ok="0">No me la sabía</button><button class="go" id="act" data-ok="1">Me la sabía</button></div>`:`<p class="hook">Piensa la respuesta antes de verla.</p><button class="go" id="act" data-go="show">Ver respuesta</button>`}`;
+    else{const done=S.pick!==null,ok=done&&S.opts[S.pick]===f.n;
+      h=`${lead}<h2>${f.q}</h2><div class="opts">${S.opts.map((o,k)=>{const y=done&&o===f.n,n=done&&k===S.pick&&!y;return`<button data-k="${k}" class="${y?'yes':n?'bad':''}"${done?' disabled':''}><span>${o}</span>${y?'<em>Correcta</em>':n?'<em>Tu respuesta</em>':''}</button>`}).join('')}</div><div role="status">${done?`<p class="hook"><b>${ok?'Eso es.':(s[2]||0)<2?'Casi. Te la pregunto otra vez al final.':'Casi. Volverá en otra ronda.'}</b> ${f.h}</p>`:''}</div>${done?'<button class="go" id="act" data-go="next">Seguir</button>':''}`}}
+  $('main').innerHTML=`<section class="card">${h}</section>`;
+  if(started&&!/^(SELECT|INPUT)$/.test(document.activeElement?.tagName))$('act')?.focus({preventScroll:S.pick===null})};
+const snap=()=>window.claude?.hot?.snapshot?.(()=>S);
+let started=false;
+
+$('main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||S.view!=='study')return;const {go,k,ok}=b.dataset;
+  if(k)answer(+k);else if(ok){grade(ok==='1');next()}
+  else if(go==='next')next();else if(go==='show'){S.show=true;draw()}
+  else if(go==='round'){round();draw()}else if(go==='all'){S.topic='all';round();draw()}else if(go==='add'){S.view='add';draw()}});
+$('topic').innerHTML=`<option value="all">Todo</option><option value="bad">Mis fallos</option><option value="own">Mis datos</option><optgroup label="Temas">${Object.entries(T).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</optgroup>`;
+$('topic').onchange=e=>{S.topic=e.target.value;round();draw()};
+$('go-study').onclick=()=>{S.view='study';if(!S.steps.length)round();draw()};
+$('go-list').onclick=()=>{S.view='list';draw()};
+$('go-add').onclick=()=>{S.view='add';S.msg='';S.gone='';draw()};
+addEventListener('keydown',e=>{if(S.view==='study'&&e.target.tagName!=='SELECT'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&/^[1-3]$/.test(e.key))answer(+e.key-1)});
+
+const start=d=>{if(d?.steps?.length)S={...S,...d};else round();draw();started=true};
+const hot=window.claude?.hot;if(hot?.ready)hot.ready(start);else start(hot?.data);
+(async()=>{try{const [db,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);const id=await user?.id?.();if(!db||!id)return;ref=db.doc('data/users/'+id+'/progress');await sync();
+  try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}
+  if(S.view==='list')listing();else if(S.view==='add'){if(!S.form.q&&!S.form.n&&!S.form.h)draw()}
+  else if(!S.steps.length||(S.i===0&&S.pick===null&&S.steps.some(s=>s[0]==='fact'&&P.p[s[1]]))){round();draw()}}catch{}})();
+}
+</script>
+</body>
+</html>
